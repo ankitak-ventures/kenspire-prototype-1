@@ -1,126 +1,114 @@
 "use client";
 
-import { CSSProperties, useEffect, useRef, useState } from "react";
+import "./IndustryExpertise.css";
+import { useEffect, useRef } from "react";
 
-const INDUSTRIES = [
-  {
-    code: "JWL",
-    title: "Jewellery & precious gems",
-    description: "From family-run houses to process-driven retail chains.",
-  },
-  {
-    code: "AUT",
-    title: "Auto components",
-    description: "CAPEX, product-market strategy and roadmaps to 2030.",
-  },
-  {
-    code: "APP",
-    title: "Garment & apparel",
-    description: "Margins, working capital and growth for makers and retailers.",
-  },
-  {
-    code: "FMC",
-    title: "FMCG & food",
-    description: "Placement, distribution and brands that travel beyond home.",
-  },
-  {
-    code: "DUR",
-    title: "Consumer durables",
-    description: "Breaking through growth plateaus with sharper channels.",
-  },
-  {
-    code: "BLD",
-    title: "Building products",
-    description: "Cash discipline and structured growth in cyclical markets.",
-  },
-  {
-    code: "SHP",
-    title: "Shipping & logistics",
-    description: "Five-year plans across freight, logistics and liner agency.",
-  },
+const DOMAINS = [
+  [
+    "JWL",
+    "Jewellery & precious gems",
+    "From family-run houses to process-driven retail chains.",
+  ],
+  [
+    "AUT",
+    "Auto components",
+    "CAPEX, product-market strategy and roadmaps to 2030.",
+  ],
+  [
+    "APP",
+    "Garment & apparel",
+    "Margins, working capital and growth for makers and retailers.",
+  ],
+  [
+    "FMC",
+    "FMCG & food",
+    "Placement, distribution and brands that travel beyond home.",
+  ],
+  [
+    "DUR",
+    "Consumer durables",
+    "Breaking through growth plateaus with sharper channels.",
+  ],
+  [
+    "BLD",
+    "Building products",
+    "Cash discipline and structured growth in cyclical markets.",
+  ],
+  [
+    "SHP",
+    "Shipping & logistics",
+    "Five-year plans across freight, logistics and liner agency.",
+  ],
 ];
 
 export default function IndustryExpertise() {
-  const deckRef = useRef<HTMLDivElement>(null);
-  const [activeCard, setActiveCard] = useState(1);
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let rafId = 0;
+    const s = sectionRef.current;
+    const t = trackRef.current;
+    if (!s || !t) return;
 
-    const updateProgress = () => {
-      rafId = 0;
-      const deck = deckRef.current;
-      if (!deck) return;
-      const cards = Array.from(deck.children) as HTMLElement[];
-      let current = 1;
-      cards.forEach((card, index) => {
-        const stickyTop = parseFloat(getComputedStyle(card).top) || 0;
-        if (card.getBoundingClientRect().top <= stickyTop + 4) {
-          current = index + 1;
-        }
-      });
-      setActiveCard(current);
+    let max = 0;
+
+    const run = () => {
+      const top = s.getBoundingClientRect().top;
+      const x = -Math.min(max, Math.max(0, -top));
+      t.style.transform = `translateX(${x}px)`;
     };
 
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = requestAnimationFrame(updateProgress);
-      }
+    const size = () => {
+      const parent = t.parentElement;
+      if (!parent) return;
+      max = Math.max(0, t.scrollWidth - parent.clientWidth);
+      s.style.height = `${max + window.innerHeight}px`;
+      run();
     };
 
-    updateProgress();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", updateProgress);
+    window.addEventListener("scroll", run, { passive: true });
+    window.addEventListener("resize", size);
+    size();
+    document.fonts?.ready.then(size);
 
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", updateProgress);
+      window.removeEventListener("scroll", run);
+      window.removeEventListener("resize", size);
     };
   }, []);
 
-  const progressWidth = `${(activeCard / INDUSTRIES.length) * 100}%`;
-
   return (
-    <section className="home-industries-in" id="industries">
-      <div className="home-industries-intro">
-        <p className="home-industries-lab">Industry expertise</p>
-        <h2>
-          Seven industries.
-          <br />
-          <em>Zero</em> templates.
-        </h2>
-        <p className="home-industries-sub">
-          We know the margins, the cycles and the politics of each one. Keep
-          scrolling →
-        </p>
-        <div className="home-industries-pg" aria-hidden="true">
-          <b>0{activeCard}</b>
-          <span>/ 0{INDUSTRIES.length}</span>
-          <i>
-            <u style={{ width: progressWidth }} />
-          </i>
+    <section ref={sectionRef} id="industries" className="kd-section">
+      <div className="kd-pin">
+        <div className="kd-left">
+          <p className="kd-eb">Domain Expertise</p>
+          <h2>
+            <span>Seven</span> <span>domains.</span> <em>Seven</em>{" "}
+            <span>playbooks.</span>
+          </h2>
+          <p className="kd-p">
+            We know the margins, the cycles and the politics of each one. Keep
+            scrolling →
+          </p>
         </div>
-      </div>
 
-      <div className="home-industries-deck" ref={deckRef}>
-        {INDUSTRIES.map((item, idx) => (
-          <article
-            key={item.code}
-            className={`home-industries-card home-industries-c${idx % 4}`}
-            style={{ "--i": idx } as CSSProperties}
-          >
-            <div className="home-industries-top">
-              <span>0{idx + 1}</span>
-              <span>{item.code}</span>
-            </div>
-            <div className="home-industries-ghost" aria-hidden="true">
-              {item.code}
-            </div>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-          </article>
-        ))}
+        <div className="kd-viewport">
+          <div ref={trackRef} className="kd-track">
+            {DOMAINS.map((d, i) => (
+              <article key={d[0]} className="kd-card">
+                <div className="kd-num">
+                  <span>0{i + 1}</span>
+                  <span>{d[0]}</span>
+                </div>
+                <div className="kd-watermark" aria-hidden="true">
+                  {d[0]}
+                </div>
+                <h3>{d[1]}</h3>
+                <p>{d[2]}</p>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

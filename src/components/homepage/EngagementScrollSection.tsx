@@ -1,10 +1,14 @@
-import Link from "next/link";
+import "./EngagementScrollSection.css";
 
 const STATS = [
-  { val: "25–29", label: "years of experience, one-on-one mentoring" },
-  { val: "Day 01", label: "on live projects" },
-  { val: "∞", label: "learning and certifications" },
-  { val: "3+", label: "sectors: retail, logistics, manufacturing" },
+  ["25–29", "years of experience", "That’s who mentors you, one-on-one."],
+  [
+    "Day 01",
+    "on live projects",
+    "Strategy, management, finance and technology work.",
+  ],
+  ["∞", "learning", "Continuous programmes and professional certifications."],
+  ["3+", "sectors", "Retail, logistics and manufacturing exposure."],
 ];
 
 const VALUES = [
@@ -15,77 +19,43 @@ const VALUES = [
   "Integrity",
 ];
 
-const STAT_COPIES = [0, 1, 2, 3];
-
 export default function EngagementScrollSection() {
   return (
-    <section className="home-es-section" id="careers">
-      <div className="home-es-top">
-        <div>
-          <div className="home-es-ey">Employee engagement initiatives</div>
-          <h2>
-            Grow <em>faster</em> than your peers.
-          </h2>
-        </div>
-        <p>
+    <section id="careers" className="eo-sec">
+      <div className="eo-hd">
+        <p className="eo-eb">Employee engagement initiatives</p>
+        <h2>
+          Grow <em>faster</em> than your peers.
+        </h2>
+        <p className="eo-in">
           A platform for young professionals to find their passion, purpose and
           talent, with real client work from day one.
         </p>
       </div>
 
-      <div className="home-es-mq">
-        <div className="home-es-tk">
-          {STAT_COPIES.map((copy) =>
-            STATS.map((s) => (
-              <div key={`${copy}-${s.val}`} className="home-es-st-wrap">
-                <div className="home-es-st">
-                  <b>{s.val}</b>
-                  <span>{s.label}</span>
-                </div>
-                <i className="home-es-sep" aria-hidden="true">
+      <div className="eo-mq eo-gt">
+        <div className="eo-row">
+          {[0, 1].map((copy) =>
+            VALUES.map((v, i) => (
+              <span key={`${copy}-${v}`} style={{ display: "inline-flex", alignItems: "center" }}>
+                <span className={i % 2 ? "eo-f" : "eo-o"}>{v}</span>
+                <span className="eo-star" aria-hidden="true">
                   ✳
-                </i>
-              </div>
+                </span>
+              </span>
             ))
           )}
         </div>
       </div>
 
-      <div className="home-es-mq">
-        <div className="home-es-tk home-es-rev">
-          {STAT_COPIES.map((copy) =>
-            VALUES.map((v) => (
-              <div key={`${copy}-${v}`} className="home-es-st-wrap">
-                <span className="home-es-v">{v}</span>
-                <i className="home-es-sep" aria-hidden="true">
-                  ✳
-                </i>
-              </div>
-            ))
-          )}
-        </div>
-      </div>
-
-      <div className="home-es-rl">
-        <div className="home-es-lbl">Open roles · Chennai · On-site</div>
-        <Link className="home-es-r" href="#contact">
-          <div>
-            <h3>Strategy Consultant</h3>
-            <p>
-              0–2 yrs · MBA · business plans, revenue models, industry research
-            </p>
+      <div className="eo-gs">
+        {STATS.map((s) => (
+          <div key={s[0]}>
+            <div className="eo-num">{s[0]}</div>
+            <b>{s[1]}</b>
+            <p>{s[2]}</p>
           </div>
-          <i>→</i>
-        </Link>
-        <Link className="home-es-r" href="#contact">
-          <div>
-            <h3>Management Consultant</h3>
-            <p>
-              0–5 yrs · CA · SOPs, management tools, process improvement
-            </p>
-          </div>
-          <i>→</i>
-        </Link>
+        ))}
       </div>
     </section>
   );

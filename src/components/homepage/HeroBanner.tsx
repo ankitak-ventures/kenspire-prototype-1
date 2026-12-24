@@ -25,14 +25,16 @@ export default function HeroBanner() {
             <span className="home-hero-in home-hero-subtitle">
               Inspired by Knowledge.
             </span>
-            <span className="home-hero-in home-hero-built">BUILT FOR</span>
-            <span className="home-hero-in home-hero-word-wrap">
-              <span className="home-hero-word home-hero-word-list">
-                <span>GROWTH.</span>
-                <span>SCALE.</span>
-                <span>PROFIT.</span>
-                <span>LEGACY.</span>
-                <span aria-hidden="true">GROWTH.</span>
+            <span className="home-hero-line">
+              <span className="home-hero-in home-hero-built">BUILT FOR</span>
+              <span className="home-hero-in home-hero-word-wrap">
+                <span className="home-hero-word home-hero-word-list">
+                  <span>GROWTH.</span>
+                  <span>SCALE.</span>
+                  <span>PROFIT.</span>
+                  <span>LEGACY.</span>
+                  <span aria-hidden="true">GROWTH.</span>
+                </span>
               </span>
             </span>
           </h1>
@@ -47,8 +49,8 @@ export default function HeroBanner() {
             <svg
               className="home-hero-spin"
               viewBox="0 0 200 200"
-              width="340"
-              height="340"
+              width="190"
+              height="190"
               aria-hidden="true"
             >
               <defs>
@@ -57,7 +59,7 @@ export default function HeroBanner() {
                   d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"
                 />
               </defs>
-              <text fill="#39FF14" className="home-hero-badge-text">
+              <text fill="rgb(200, 245, 90)" className="home-hero-badge-text">
                 <textPath href="#home-hero-ring" textLength="496">
                   INSPIRED BY KNOWLEDGE • STRATEGY • GROWTH •
                 </textPath>
@@ -68,14 +70,7 @@ export default function HeroBanner() {
         </div>
       </div>
 
-      <div className="home-hero-tape-wrap">
-        <div className="home-hero-tape home-hero-tape-track">
-          <span className="home-hero-tape-item">{TAPE_TEXT}</span>
-          <span aria-hidden="true" className="home-hero-tape-item">
-            {TAPE_TEXT}
-          </span>
-        </div>
-      </div>
+
     </section>
   );
 }

@@ -1,9 +1,10 @@
 "use client";
 
+import "./TestimonialsSection.css";
 import Link from "next/link";
-import { useCallback, useState } from "react";
+import { CSSProperties, useEffect, useRef, useState } from "react";
 
-type PageItem =
+type BookPage =
   | { kind: "cover" }
   | { kind: "intro" }
   | {
@@ -15,9 +16,9 @@ type PageItem =
     who: string;
     role: string;
   }
-  | { kind: "end" };
+  | { kind: "back" };
 
-const PAGES: PageItem[] = [
+const PAGES: BookPage[] = [
   { kind: "cover" },
   { kind: "intro" },
   {
@@ -74,222 +75,285 @@ const PAGES: PageItem[] = [
     who: "[Client name]",
     role: "CFO, Consumer Durables",
   },
-  { kind: "end" },
+  { kind: "back" },
 ];
 
-const TILTS = [0, -2.2, 2.6, -3.4];
-
-export default function TestimonialsSection() {
-  const [order, setOrder] = useState<number[]>(() =>
-    PAGES.map((_, index) => index)
-  );
-  const [exiting, setExiting] = useState<{
-    idx: number;
-    dir: "next" | "prev";
-  } | null>(null);
-
-  const turnNext = useCallback(() => {
-    if (exiting) return;
-    const topIdx = order[0];
-    setExiting({ idx: topIdx, dir: "next" });
-    setTimeout(() => {
-      setOrder((prev) => [...prev.slice(1), prev[0]]);
-      setExiting(null);
-    }, 420);
-  }, [exiting, order]);
-
-  const turnPrev = useCallback(() => {
-    if (exiting) return;
-    const lastIdx = order[order.length - 1];
-    setExiting({ idx: lastIdx, dir: "prev" });
-    setTimeout(() => {
-      setOrder((prev) => [prev[prev.length - 1], ...prev.slice(0, -1)]);
-      setExiting(null);
-    }, 420);
-  }, [exiting, order]);
-
-  const activePos = order[0] + 1;
+function renderPageContent(p: BookPage, index: number) {
+  const isLeft = index % 2 === 1;
+  const isCloth = p.kind === "cover" || p.kind === "back";
 
   return (
-    <section className="home-testimonials-section" id="testimonials">
-      <div className="home-testimonials-wrap">
-        <div className="home-testimonials-head">
-          <div>
-            <div className="home-testimonials-eyebrow">
-              Customer Testimonials
+    <>
+      {p.kind === "cover" && (
+        <>
+          <div aria-hidden="true" className="tb-cover-frame" />
+          <div aria-hidden="true" className="tb-cover-ribbon" />
+          <div className="tb-cover-inner">
+            <div className="tb-cover-logo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/kenspire-logo.png"
+                alt="Kenspire, Inspired by Knowledge"
+              />
             </div>
-            <h2>
-              Customer <span className="home-testimonials-it">Testimonials.</span>
-            </h2>
+            <div>
+              <div className="tb-cover-kicker">Vol. 01 · Client testimonials</div>
+              <div className="tb-cover-title">
+                Client
+                <br />
+                Stories
+              </div>
+              <div className="tb-cover-sub">told by the people in the room</div>
+            </div>
+            <div className="tb-cover-foot">
+              <span>30 years · 50+ organisations</span>
+              <span>Scroll ↓</span>
+            </div>
           </div>
-          <p>
-            Thirty years of client stories, stacked on the table. Click the
-            deck or use the controls to turn the page.
-          </p>
-        </div>
+        </>
+      )}
 
-        <div className="home-testimonials-deckw">
+      {p.kind === "intro" && (
+        <div className="tb-intro">
+          <div className="tb-intro-rule">Foreword</div>
+          <div className="tb-intro-title">
+            Fifty-plus boardrooms. Seven industries. Thirty years.
+          </div>
+          <p className="tb-intro-p">
+            These are the founders and leaders who sat across the table from us,
+            in their own words. Turn the page.
+          </p>
+          <div className="tb-intro-tag">
+            Placeholder quotes · replace with real client words
+          </div>
+        </div>
+      )}
+
+      {p.kind === "quote" && (
+        <div className="tb-quote">
+          <div className="tb-quote-top">
+            <span>Story No. {p.no}</span>
+            <span>{p.ind}</span>
+          </div>
+          <div aria-hidden="true" className="tb-quote-mark">
+            “
+          </div>
+          <blockquote>{p.q}</blockquote>
+          <div className="tb-quote-who">
+            <span className="tb-quote-av">{p.ini}</span>
+            <span>
+              <span className="tb-quote-name">{p.who}</span>
+              <span className="tb-quote-role">{p.role}</span>
+            </span>
+          </div>
+        </div>
+      )}
+
+      {p.kind === "back" && (
+        <>
+          <div aria-hidden="true" className="tb-cover-frame" />
+          <div className="tb-back">
+            <div className="tb-back-kicker">The end. For now.</div>
+            <div className="tb-back-title">
+              Your story could be the <span>next page.</span>
+            </div>
+            <Link href="#contact" className="tb-back-cta">
+              Request a call back →
+            </Link>
+          </div>
+        </>
+      )}
+
+      {!isCloth && (
+        <div
+          className="tb-folio"
+          style={isLeft ? { left: "4.6cqi" } : { right: "4.6cqi" }}
+        >
+          {index}
+        </div>
+      )}
+    </>
+  );
+}
+
+export default function TestimonialsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const runRef = useRef<HTMLDivElement>(null);
+  const stRef = useRef<HTMLDivElement>(null);
+  const [u, setU] = useState(0);
+
+  useEffect(() => {
+    const syncHeader = () => {
+      const hdr = document.querySelector("header");
+      const sec = sectionRef.current;
+      if (hdr && sec) {
+        sec.style.setProperty("--header", `${hdr.offsetHeight}px`);
+      }
+    };
+
+    const draw = () => {
+      const sec = runRef.current;
+      const st = stRef.current;
+      if (!sec || !st) return;
+      const hdr = document.querySelector("header");
+      const headerH = hdr ? hdr.offsetHeight : 76;
+      const span = sec.offsetHeight - st.offsetHeight;
+      if (span <= 0) return;
+      const x =
+        Math.min(
+          1,
+          Math.max(0, -(sec.getBoundingClientRect().top - headerH) / span)
+        ) * 4;
+      const k = Math.min(3, Math.floor(x));
+      let nextU = k + Math.min(1, Math.max(0, (x - k - 0.2) / 0.6));
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        nextU = Math.round(nextU);
+      }
+      nextU = Math.round(nextU * 200) / 200;
+      setU(nextU);
+    };
+
+    const onResize = () => {
+      syncHeader();
+      draw();
+    };
+
+    window.addEventListener("scroll", draw, { passive: true });
+    window.addEventListener("resize", onResize);
+    syncHeader();
+    draw();
+
+    return () => {
+      window.removeEventListener("scroll", draw);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
+  const b = Math.floor(u);
+  const f = u - b;
+
+  const pageStyle = (
+    index: number,
+    z: number,
+    extra: CSSProperties = {}
+  ): CSSProperties => {
+    const p = PAGES[index];
+    const isLeft = index % 2 === 1;
+    const isCloth = p.kind === "cover" || p.kind === "back";
+    return {
+      zIndex: z,
+      left: isLeft ? "0%" : "50%",
+      borderRadius: isLeft ? "1cqi 0 0 1cqi" : "0 1cqi 1cqi 0",
+      ...(isCloth ? {} : {}),
+      ...extra,
+    };
+  };
+
+  const turnStyle = (
+    origin: "left" | "right",
+    deg: number,
+    show: boolean
+  ): CSSProperties => ({
+    transformOrigin: `${origin} center`,
+    transform: `perspective(2400px) rotateY(${deg}deg)`,
+    filter: `brightness(${1 - Math.abs(deg) / 300})`,
+    visibility: show ? "visible" : "hidden",
+  });
+
+  const renderSheet = (index: number, z: number, extra: CSSProperties = {}) => {
+    const p = PAGES[index];
+    if (!p) return null;
+    const isLeft = index % 2 === 1;
+    const isCloth = p.kind === "cover" || p.kind === "back";
+    const bgClass = isCloth
+      ? "tb-page-cloth"
+      : isLeft
+        ? "tb-page-paper-left"
+        : "tb-page-paper-right";
+
+    return (
+      <div
+        key={`${index}-${z}`}
+        className={`tb-page ${bgClass}`}
+        style={pageStyle(index, z, extra)}
+      >
+        {renderPageContent(p, index)}
+      </div>
+    );
+  };
+
+  return (
+    <section ref={sectionRef} id="voices" className="tb-section">
+      <div className="tb-head">
+        <div>
+          <div className="tb-eyebrow">Customer testimonials</div>
+          <h2>
+            Read the <span>book.</span>
+          </h2>
+        </div>
+        <p>
+          Thirty years of client stories, bound in one volume. Scroll down to
+          open the book and turn the pages.
+        </p>
+      </div>
+
+      <div ref={runRef} className="tb-run">
+        <div ref={stRef} className="tb-st">
           <div
-            className="home-testimonials-deck"
-            role="button"
-            tabIndex={0}
-            aria-label="Turn to the next testimonial page"
-            onClick={turnNext}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                turnNext();
-              } else if (e.key === "ArrowRight") {
-                e.preventDefault();
-                turnNext();
-              } else if (e.key === "ArrowLeft") {
-                e.preventDefault();
-                turnPrev();
-              }
+            className="tb-book"
+            style={{
+              transform: `translateX(${-25 * Math.max(0, 1 - u)}%)`,
             }}
           >
-            {order.map((pageIdx, pos) => {
-              const page = PAGES[pageIdx];
-              const isCloth = page.kind === "cover" || page.kind === "end";
-              const isOutNext =
-                exiting?.idx === pageIdx && exiting.dir === "next";
-              const isOutPrev =
-                exiting?.idx === pageIdx && exiting.dir === "prev";
-
-              const style =
-                pos < 4
-                  ? {
-                    zIndex: 100 - pos,
-                    opacity: 1,
-                    transform: `translateY(${pos * 10}px) rotate(${TILTS[pos]
-                      }deg) scale(${1 - pos * 0.025})`,
-                  }
-                  : {
-                    zIndex: 100 - pos,
-                    opacity: 0,
-                    transform: "translateY(40px) scale(0.9)",
-                  };
-
-              return (
-                <div
-                  key={pageIdx}
-                  className={`home-testimonials-sh ${isCloth
-                    ? "home-testimonials-cloth"
-                    : "home-testimonials-paper"
-                    } ${isOutNext ? "home-testimonials-out" : ""} ${isOutPrev ? "home-testimonials-outl" : ""
-                    }`}
-                  style={style}
-                >
-                  {page.kind === "cover" && (
-                    <div className="home-testimonials-pgc home-testimonials-pgc-between">
-                      <div className="home-testimonials-frame" />
-                      <div className="home-testimonials-ribbon" />
-                      <span className="home-testimonials-wm">KENSPIRE</span>
-                      <div>
-                        <div className="home-testimonials-lab">
-                          Vol. 01 · Client testimonials
-                        </div>
-                        <div className="home-testimonials-cvt">
-                          Client
-                          <br />
-                          Stories
-                        </div>
-                        <div className="home-testimonials-cvs">
-                          told by the people in the room
-                        </div>
-                      </div>
-                      <div className="home-testimonials-cvf">
-                        <span>30 years · 50+ organisations</span>
-                        <span className="home-testimonials-open">Open →</span>
-                      </div>
-                    </div>
-                  )}
-
-                  {page.kind === "intro" && (
-                    <div className="home-testimonials-pgc">
-                      <div className="home-testimonials-lab home-testimonials-rule">
-                        Foreword
-                      </div>
-                      <div className="home-testimonials-fw">
-                        Fifty-plus boardrooms. Seven industries. Thirty years.
-                      </div>
-                      <p className="home-testimonials-fwp">
-                        These are the founders and leaders who sat across the
-                        table from us, in their own words. Turn the page.
-                      </p>
-                      <div className="home-testimonials-ph">
-                        Placeholder quotes · replace with real client words
-                      </div>
-                    </div>
-                  )}
-
-                  {page.kind === "quote" && (
-                    <div className="home-testimonials-pgc">
-                      <div className="home-testimonials-lab home-testimonials-rule">
-                        <span>Story No. {page.no}</span>
-                        <span>{page.ind}</span>
-                      </div>
-                      <div className="home-testimonials-qm" aria-hidden="true">
-                        “
-                      </div>
-                      <blockquote className="home-testimonials-qq">
-                        {page.q}
-                      </blockquote>
-                      <div className="home-testimonials-who">
-                        <span className="home-testimonials-av">{page.ini}</span>
-                        <span>
-                          <b>{page.who}</b>
-                          <span>{page.role}</span>
-                        </span>
-                      </div>
-                    </div>
-                  )}
-
-                  {page.kind === "end" && (
-                    <div className="home-testimonials-pgc home-testimonials-pgc-center">
-                      <div className="home-testimonials-frame" />
-                      <div className="home-testimonials-lab">
-                        The end. For now.
-                      </div>
-                      <div className="home-testimonials-endt">
-                        Your story could be the <em>next page.</em>
-                      </div>
-                      <Link
-                        href="#contact"
-                        className="home-testimonials-endb"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        Request a call back →
-                      </Link>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+            <div
+              className="tb-board"
+              style={{ left: u < 0.5 ? "50%" : "-0.8cqi" }}
+            />
+            {b > 0 && renderSheet(2 * b - 1, 1)}
+            {f ? (
+              <>
+                {renderSheet(2 * b + 2, 1)}
+                {renderSheet(
+                  2 * b,
+                  3,
+                  turnStyle("left", -180 * Math.min(f, 0.5), f < 0.5)
+                )}
+                {renderSheet(
+                  2 * b + 1,
+                  3,
+                  turnStyle("right", 180 * (1 - Math.max(f, 0.5)), f >= 0.5)
+                )}
+              </>
+            ) : (
+              renderSheet(2 * b, 1)
+            )}
           </div>
-        </div>
 
-        <div className="home-testimonials-controls">
-          <button
-            type="button"
-            className="home-testimonials-nav"
-            aria-label="Previous testimonial"
-            onClick={turnPrev}
-          >
-            ←
-          </button>
-          <span className="home-testimonials-count">
-            {String(activePos).padStart(2, "0")} /{" "}
-            {String(PAGES.length).padStart(2, "0")}
-          </span>
-          <button
-            type="button"
-            className="home-testimonials-nav"
-            aria-label="Next testimonial"
-            onClick={turnNext}
-          >
-            →
-          </button>
+          <div className="tb-dots">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={`Spread ${i}`}
+                className={i === Math.round(u) ? "on" : ""}
+                onClick={() => {
+                  const sec = runRef.current;
+                  const st = stRef.current;
+                  if (!sec || !st) return;
+                  const hdr = document.querySelector("header");
+                  const headerH = hdr ? hdr.offsetHeight : 76;
+                  window.scrollTo({
+                    top:
+                      window.scrollY +
+                      sec.getBoundingClientRect().top -
+                      headerH +
+                      ((sec.offsetHeight - st.offsetHeight) * i) / 4,
+                    behavior: "smooth",
+                  });
+                }}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

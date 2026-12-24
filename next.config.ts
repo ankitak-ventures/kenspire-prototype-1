@@ -1,9 +1,14 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+
+  allowedDevOrigins: [
+    "ref-scholarships-additional-enhancements.trycloudflare.com",
+  ],
+
   turbopack: {
     rules: {
       "*.css": {

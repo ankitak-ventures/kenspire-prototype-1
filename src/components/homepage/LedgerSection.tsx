@@ -92,6 +92,13 @@ const YEARS: YearData[] = [
   },
 ];
 
+const MEERA_IMAGES: Record<Mood, string> = {
+  stressed: "/images/meera/meera-0.jpg",
+  thinking: "/images/meera/meera-1.jpg",
+  happy: "/images/meera/meera-2.jpg",
+  party: "/images/meera/meera-3.jpg",
+};
+
 const fmt = (n: number) => n.toLocaleString("en-IN");
 
 function getYearDisplay(yr: number) {
@@ -102,11 +109,13 @@ function getYearDisplay(yr: number) {
 
   return {
     label: `Year ${yr}`,
-    rev: `₹${fmt(y.rev)}`,
-    revDT:
+    rev: `₹${fmt(y.rev)} Cr`,
+    revShort: `₹${fmt(y.rev)}`,
+    revD:
       yr === 0
         ? "Starting point"
-        : `+${Math.round((y.rev / y0.rev - 1) * 100)}%`,
+        : `+${Math.round((y.rev / y0.rev - 1) * 100)}% vs Yr 0`,
+    revDT: yr === 0 ? "—" : `+${Math.round((y.rev / y0.rev - 1) * 100)}%`,
     gm: `${y.gm.toFixed(1)}%`,
     gmD: sg(+(y.gm - y0.gm).toFixed(1), " pts"),
     eb: `${y.eb.toFixed(1)}%`,
@@ -115,7 +124,6 @@ function getYearDisplay(yr: number) {
     wcD: sg(y.wc - y0.wc, " days"),
     dep: `${y.dep}%`,
     depD: sg(y.dep - y0.dep, " pts"),
-    moodLabel: y.moodLabel,
   };
 }
 
@@ -172,7 +180,13 @@ function MeeraCharacter({
         ? "home-ledger-jump"
         : "home-ledger-bobm";
 
-  const confettiColors = ["#39FF14", "#E2F0E4", "#ff7ac6", "#ffd23f", "#7fd7ff"];
+  const confettiColors = [
+    "rgb(200, 245, 90)",
+    "#E2F0E4",
+    "#ff7ac6",
+    "#ffd23f",
+    "#7fd7ff",
+  ];
   const confettiXs = [20, 52, 86, 120, 154, 188, 214, 70, 170];
 
   return (
@@ -397,7 +411,7 @@ function MeeraCharacter({
             x="120"
             y="169"
             textAnchor="middle"
-            fontFamily="Inter,sans-serif"
+            fontFamily="var(--font-be-vietnam-pro), 'Be Vietnam Pro', sans-serif"
             fontWeight="700"
             fontSize="11"
             fill={ink}
@@ -408,7 +422,7 @@ function MeeraCharacter({
             x="120"
             y="187"
             textAnchor="middle"
-            fontFamily="Inter,sans-serif"
+            fontFamily="var(--font-be-vietnam-pro), 'Be Vietnam Pro', sans-serif"
             fontWeight="700"
             fontSize="11"
             fill={ink}
@@ -466,23 +480,23 @@ function MeeraCharacter({
       {mood === "stressed" && (
         <>
           <g className="home-ledger-drip">
-            <path
-              d="M72 36 q-6 10 0 14 q6-4 0-14z"
-              fill="#7fd7ff"
-            />
+            <path d="M72 36 q-6 10 0 14 q6-4 0-14z" fill="#7fd7ff" />
           </g>
           <g className="home-ledger-drip" style={{ animationDelay: ".6s" }}>
-            <path
-              d="M168 30 q-6 10 0 14 q6-4 0-14z"
-              fill="#7fd7ff"
-            />
+            <path d="M168 30 q-6 10 0 14 q6-4 0-14z" fill="#7fd7ff" />
           </g>
         </>
       )}
 
       {mood === "thinking" && (
         <>
-          <circle className="home-ledger-pu" cx="176" cy="42" r="3" fill="#E2F0E4" />
+          <circle
+            className="home-ledger-pu"
+            cx="176"
+            cy="42"
+            r="3"
+            fill="#E2F0E4"
+          />
           <circle
             className="home-ledger-pu"
             style={{ animationDelay: ".25s" }}
@@ -507,7 +521,7 @@ function MeeraCharacter({
           <path
             className="home-ledger-tw"
             d="M44 70 l3 7 7 3 -7 3 -3 7 -3-7 -7-3 7-3z"
-            fill="#39FF14"
+            fill="rgb(200, 245, 90)"
           />
           <path
             className="home-ledger-tw"
@@ -598,34 +612,44 @@ export default function LedgerSection() {
   }, [play]);
 
   const currentYear = YEARS[yr];
-  const cellClass = (i: number) =>
-    i === yr ? "home-ledger-on" : i < yr ? "home-ledger-past" : "";
+  const pl = getYearDisplay(yr);
 
   return (
     <section className="home-ledger-section" id="work">
       <div className="home-ledger-wrap">
-        <div className="home-ledger-head">
+        <div className="home-ledger-top">
           <div>
-            <div className="home-ledger-eyebrow">Five years on one P&amp;L</div>
+            <div className="home-ledger-eyebrow">
+              Five years on one P&amp;L
+            </div>
             <h2>
               Meet Meera.
               <br />
               <span className="home-ledger-it">Watch</span> her P&amp;L.
             </h2>
+            <p className="home-ledger-intro">
+              Meera is the second-generation MD of a family jewellery retailer,
+              a composite of the engagement above. Press play and watch five
+              years of transformation land on her numbers, and on her.
+            </p>
           </div>
-          <p>
-            Meera is the second-generation MD of a family jewellery retailer, a
-            composite of the engagement above. Press play and watch five years of
-            transformation land on her numbers, and on her.
-          </p>
+
+          <figure className="home-ledger-figure">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={MEERA_IMAGES[currentYear.mood]}
+              alt="Meera, illustrated"
+              className="home-ledger-portrait"
+            />
+            <figcaption className="home-ledger-figcaption">
+              <b>{currentYear.moodLabel}</b> · “{currentYear.s1}{" "}
+              {currentYear.s2}”
+            </figcaption>
+          </figure>
         </div>
 
         <div className="home-ledger-ctl" ref={ctlRef}>
-          <button
-            type="button"
-            className="home-ledger-play"
-            onClick={play}
-          >
+          <button type="button" className="home-ledger-play" onClick={play}>
             {playing ? "Pause" : "Play five years"}
           </button>
           {YEARS.map((_, i) => (
@@ -644,128 +668,112 @@ export default function LedgerSection() {
           ))}
         </div>
 
-        <div className="home-ledger-paper">
-          <div className="home-ledger-cap">
-            <span>P&amp;L snapshot · Year {yr}</span>
-            <span>₹ Crore · illustrative</span>
-          </div>
-
-          <div className="home-ledger-scroll">
-            <table className="home-ledger-table">
-              <thead>
-                <tr>
-                  <th scope="col">Line</th>
-                  {YEARS.map((_, i) => (
-                    <th key={i} scope="col" className={cellClass(i)}>
-                      <button
-                        type="button"
-                        className="home-ledger-th-btn"
-                        onClick={() => {
-                          stop();
-                          setYr(i);
-                        }}
-                      >
-                        Year {i}
-                      </button>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Revenue</th>
-                  {YEARS.map((_, i) => {
-                    const d = getYearDisplay(i);
-                    return (
-                      <td key={i} className={cellClass(i)}>
-                        {d.rev}
-                        <span className="home-ledger-d">{d.revDT}</span>
-                      </td>
-                    );
-                  })}
-                </tr>
-                <tr>
-                  <th scope="row">Gross margin</th>
-                  {YEARS.map((_, i) => {
-                    const d = getYearDisplay(i);
-                    return (
-                      <td key={i} className={cellClass(i)}>
-                        {d.gm}
-                        <span className="home-ledger-d">{d.gmD}</span>
-                      </td>
-                    );
-                  })}
-                </tr>
-                <tr>
-                  <th scope="row">EBITDA margin</th>
-                  {YEARS.map((_, i) => {
-                    const d = getYearDisplay(i);
-                    return (
-                      <td key={i} className={cellClass(i)}>
-                        {d.eb}
-                        <span className="home-ledger-d">{d.ebD}</span>
-                      </td>
-                    );
-                  })}
-                </tr>
-                <tr>
-                  <th scope="row">Working capital days</th>
-                  {YEARS.map((_, i) => {
-                    const d = getYearDisplay(i);
-                    return (
-                      <td key={i} className={cellClass(i)}>
-                        {d.wc}
-                        <span className="home-ledger-d">{d.wcD}</span>
-                      </td>
-                    );
-                  })}
-                </tr>
-                <tr>
-                  <th scope="row">Decisions needing the MD</th>
-                  {YEARS.map((_, i) => {
-                    const d = getYearDisplay(i);
-                    return (
-                      <td key={i} className={cellClass(i)}>
-                        {d.dep}
-                        <span className="home-ledger-d">{d.depD}</span>
-                      </td>
-                    );
-                  })}
-                </tr>
-                <tr>
-                  <th scope="row">Meera</th>
-                  {YEARS.map((_, i) => {
-                    const d = getYearDisplay(i);
-                    return (
-                      <td
-                        key={i}
-                        className={`home-ledger-mo ${cellClass(i)}`}
-                      >
-                        {d.moodLabel}
-                      </td>
-                    );
-                  })}
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div className="home-ledger-mood-row">
-            <div className="home-ledger-char">
-              <MeeraCharacter
-                mood={currentYear.mood}
-                s1={currentYear.s1}
-                s2={currentYear.s2}
-              />
+        <div className="home-ledger-dash">
+          <div className="home-ledger-mood-card">
+            <div className="home-ledger-card-meta">
+              <span>Meera · MD</span>
+              <span>{pl.label}</span>
             </div>
-            <p className="home-ledger-nt">{currentYear.note}</p>
+            <div className="home-ledger-card-kicker">Meera this year</div>
+            <div className="home-ledger-card-mood">{currentYear.moodLabel}</div>
+            <p className="home-ledger-card-note">{currentYear.note}</p>
+          </div>
+
+          <div className="home-ledger-paper">
+            <div className="home-ledger-cap">
+              <span>P&amp;L snapshot · {pl.label}</span>
+              <span>₹ Crore · illustrative</span>
+            </div>
+
+            <div className="home-ledger-kpis">
+              <div className="home-ledger-kpi home-ledger-kpi-dark">
+                <div className="home-ledger-kpi-label">Revenue</div>
+                <div className="home-ledger-kpi-val">{pl.rev}</div>
+                <div className="home-ledger-kpi-delta home-ledger-kpi-acc">
+                  {pl.revD}
+                </div>
+              </div>
+              <div className="home-ledger-kpi home-ledger-kpi-light">
+                <div className="home-ledger-kpi-label">EBITDA margin</div>
+                <div className="home-ledger-kpi-val">{pl.eb}</div>
+                <div className="home-ledger-kpi-delta">{pl.ebD}</div>
+              </div>
+              <div className="home-ledger-kpi home-ledger-kpi-light">
+                <div className="home-ledger-kpi-label">Working capital</div>
+                <div className="home-ledger-kpi-val">{pl.wc}</div>
+                <div className="home-ledger-kpi-delta">{pl.wcD}</div>
+              </div>
+            </div>
+
+            <div className="home-ledger-body">
+              <div className="home-ledger-bars">
+                {YEARS.map((y, i) => {
+                  const pct = Math.round((y.rev / 4000) * 100);
+                  const active = i === yr;
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      className={`home-ledger-bar ${active ? "is-active" : i < yr ? "is-past" : ""
+                        }`}
+                      style={{ height: `${pct}%` }}
+                      aria-label={`Year ${i} revenue ₹${fmt(y.rev)} crore`}
+                      onClick={() => {
+                        stop();
+                        setYr(i);
+                      }}
+                    >
+                      <span>Y{i}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <table className="home-ledger-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Line</th>
+                    <th scope="col">Now</th>
+                    <th scope="col">vs Yr 0</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Revenue</th>
+                    <td>{pl.rev}</td>
+                    <td className="home-ledger-delta-cell">{pl.revDT}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Gross margin</th>
+                    <td>{pl.gm}</td>
+                    <td className="home-ledger-delta-cell">{pl.gmD}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">EBITDA margin</th>
+                    <td>{pl.eb}</td>
+                    <td className="home-ledger-delta-cell">{pl.ebD}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Working capital days</th>
+                    <td>{pl.wc}</td>
+                    <td className="home-ledger-delta-cell">{pl.wcD}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Decisions needing the MD</th>
+                    <td>{pl.dep}</td>
+                    <td className="home-ledger-delta-cell">{pl.depD}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p className="home-ledger-fine">
+              Revenue path modelled on our jewellery retail engagement (₹1,200
+              Cr → ₹4,000 Cr). Other lines are indicative, for illustration
+              only.
+            </p>
           </div>
         </div>
-
-        <p className="home-ledger-fine">
-          Revenue path modelled on our jewellery retail engagement (₹1,200 Cr →
-          ₹4,000 Cr). Other lines are indicative, for illustration only.
-        </p>
       </div>
     </section>
   );

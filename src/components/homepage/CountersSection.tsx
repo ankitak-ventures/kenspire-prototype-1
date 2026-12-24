@@ -1,23 +1,23 @@
 const COUNTERS = [
   {
     value: "30",
-    suffix: "yrs",
-    label: "Transforming entrepreneurs & leadership",
+    accent: "yrs",
+    label: "transforming entrepreneurs & leadership",
   },
   {
-    value: "₹20",
-    suffix: "K Cr",
-    label: "Of business under advice",
+    value: "₹20K",
+    accent: "Cr",
+    label: "of business under advice",
   },
   {
-    value: "50+",
-    suffix: "",
-    label: "Organisations transformed",
+    value: "50",
+    accent: "+",
+    label: "organisations transformed",
   },
   {
     value: "07",
-    suffix: "",
-    label: "Industry domains of expertise",
+    accent: "",
+    label: "industry domains of expertise",
   },
 ];
 
@@ -28,18 +28,13 @@ export default function CountersSection() {
         <div className="home-counters-grid">
           {COUNTERS.map((item) => (
             <div key={item.label} className="home-counters-item">
-              <div className="home-counters-circle">
-                <div className="home-counters-orbit" aria-hidden="true">
-                  <span className="home-counters-dot" />
-                </div>
-                <div className="home-counters-value">
-                  <span>{item.value}</span>
-                  {item.suffix && (
-                    <span className="home-counters-suffix">{item.suffix}</span>
-                  )}
-                </div>
+              <div className="home-counters-value">
+                <span>{item.value}</span>
+                {item.accent && (
+                  <span className="home-counters-accent">{item.accent}</span>
+                )}
               </div>
-              <p className="home-counters-label">{item.label}</p>
+              <div className="home-counters-label">{item.label}</div>
             </div>
           ))}
         </div>

@@ -7,21 +7,21 @@
   --kenspire-surface: #1a241a;
   --kenspire-border: #2c3a2c;
   --kenspire-muted: #9ba89b;
-  --kenspire-green: #39ff14;
+  --kenspire-green: rgb(200, 245, 90);
   --kenspire-yellow: #d4b44c;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), sans-serif;
-  --font-heading: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-be-vietnam-pro), "Be Vietnam Pro", sans-serif;
+  --font-heading: var(--font-laila), "Laila", sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-be-vietnam-pro), "Be Vietnam Pro", sans-serif;
   font-size: 16px;
 }
 
@@ -31,7 +31,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-laila), "Laila", sans-serif;
 }
 
 /* Header & Footer button hover animation */
@@ -39,10 +39,11 @@ h6 {
   position: relative;
   z-index: 1;
   overflow: hidden;
-  border: 2px solid #39ff14;
+  border: 2px solid rgb(200, 245, 90);
   border-radius: 12px;
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-be-vietnam-pro), "Be Vietnam Pro", sans-serif;
   transition: color 0.5s;
+  background: #c8f55a;
 }
 
 .kenspire-cta-btn::before {
@@ -65,21 +66,4 @@ h6 {
 
 .kenspire-cta-btn:hover {
   color: #f2f5f0;
-}
-
-@keyframes kenspire-marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-kenspire-marquee {
-  animation: kenspire-marquee 28s linear infinite;
-}
-
-.animate-kenspire-marquee:hover {
-  animation-play-state: paused;
 }

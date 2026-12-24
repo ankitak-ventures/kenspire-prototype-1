@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { FormEvent, useState } from "react";
 
 const OFFICES = [
   {
@@ -27,19 +24,6 @@ const OFFICES = [
   },
 ];
 
-const CLIENTS = [
-  "Thangamayil Jewellery",
-  "Idhayam",
-  "Besmak",
-  "Navio",
-  "Pothys",
-  "Venus Water Heaters",
-  "Astratech Steels",
-  "Gee Gee Kay",
-  "Calcimag Chemicals",
-  "Chella Software",
-];
-
 const SOCIAL_LINKS = [
   {
     label: "LinkedIn",
@@ -56,88 +40,61 @@ const SOCIAL_LINKS = [
 ];
 
 export default function Footer() {
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!name.trim() || !phone.trim()) return;
-    setSubmitted(true);
-    setName("");
-    setPhone("");
-  };
-
   return (
     <footer
       id="contact"
-      className="overflow-hidden bg-[#141D14] pt-[10px] pb-8 sm:pt-20"
+      className="overflow-hidden bg-[#141D14] pt-16 pb-8 sm:pt-20"
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-        {/* Top Row: Display Title + Callback Form Card */}
-        <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
+        {/* Let's Talk Box (from call-back-section.html) */}
+        <div className="flex flex-wrap items-center justify-between gap-8 rounded-[32px] border border-[#2C3A2E] bg-[#182419] p-7 sm:p-12 lg:p-[60px]">
           <div>
-            <div className="text-[15px] font-semibold tracking-[0.12em] text-[#39ff14] !font-sans">
+            <p className="m-0 text-[clamp(13px,1.4vw,17px)] font-bold tracking-[0.09em] text-[rgb(200,245,90)]">
               Request a call back
-            </div>
-
-            <Link
-              href="#contact"
-              className="mt-5 block font-heading text-[clamp(56px,10vw,136px)] font-extrabold leading-[0.9] tracking-[-0.04em] text-[#F2F5F0]"
-            >
-              <span className="block">LET&apos;S</span>
-              <span className="block text-[#39FF14]">TALK↗</span>
-            </Link>
-          </div>
-
-          <div className="w-full max-w-[440px] rounded-2xl border border-[#2C3A2C] bg-[#1A241A]/90 p-6 sm:p-7">
-            <h2 className="font-heading text-xl font-bold text-[#F2F5F0]">
-              We&apos;ll call you back
+            </p>
+            <h2 className="mt-3 font-heading text-[clamp(36px,5.5vw,68px)] font-normal leading-[1.15] text-[#E3F0E4]">
+              Let&apos;s{" "}
+              <em className="italic text-[rgb(200,245,90)] drop-shadow-[0_0_28px_rgba(200,245,90,0.35)]">
+                talk
+              </em>
+              .
             </h2>
-
-            {submitted ? (
-              <div className="mt-4 rounded-xl border border-[#39FF14]/40 bg-[#141D14] p-4 text-sm text-[#39FF14]">
-                Thank you! Our team will reach out to you shortly.
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3.5">
-                <input
-                  type="text"
-                  placeholder="Your name"
-                  aria-label="Your name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                  className="w-full rounded-xl border border-[#2C3A2C] bg-[#141D14]/80 px-4 py-3 text-sm text-[#F2F5F0] placeholder-[#7C8A7C] outline-none transition-colors focus:border-[#39FF14]"
-                />
-                <input
-                  type="tel"
-                  placeholder="Phone number"
-                  aria-label="Phone number"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  required
-                  className="w-full rounded-xl border border-[#2C3A2C] bg-[#141D14]/80 px-4 py-3 text-sm text-[#F2F5F0] placeholder-[#7C8A7C] outline-none transition-colors focus:border-[#39FF14]"
-                />
-                <button
-                  type="submit"
-                  className="kenspire-cta-btn mt-1 w-full cursor-pointer rounded-[12px] bg-[#39FF14] px-6 py-3.5 text-sm font-bold text-[#141D14]"
-                >
-                  Request call back
-                </button>
-              </form>
-            )}
+            <p className="mt-3.5 max-w-[480px] text-base leading-[1.6] text-white">
+              Tell us about your business on WhatsApp and ask for a call back
+              from the Kenspire team.
+            </p>
           </div>
+
+          <a
+            href="https://wa.me/91XXXXXXXXXX?text=Hi%20Kenspire%2C%20I%20would%20like%20to%20request%20a%20call%20back."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[56px] w-full items-center justify-center gap-3 rounded-full bg-[rgb(200,245,90)] px-[30px] text-base font-bold text-[#14532D] no-underline transition-colors duration-250 hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white sm:w-auto"
+          >
+            Chat on WhatsApp
+            <svg
+              className="h-[18px] w-[18px]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 12h16M14 6l6 6-6 6" />
+            </svg>
+          </a>
         </div>
 
         {/* Office Locations */}
-        <div className="mt-14 grid grid-cols-1 gap-8 pt-[10px] sm:grid-cols-2 sm:pt-10 lg:grid-cols-4">
+        <div className="mt-14 grid grid-cols-1 gap-8 border-t border-[#2C3A2C] pt-10 sm:grid-cols-2 lg:grid-cols-4">
           {OFFICES.map((office) => (
             <div key={office.city}>
-              <div className="font-heading text-xs font-bold uppercase tracking-[0.08em] text-[#39FF14]">
+              <div className="font-heading text-xs font-bold uppercase tracking-[0.08em] text-[rgb(200,245,90)]">
                 {office.city}
               </div>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#A7B4A7]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#fff]">
                 {office.address}
               </p>
             </div>
@@ -145,25 +102,8 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Client Marquee */}
-      <div
-        aria-label="Some of our clients"
-        className="mt-14 overflow-hidden border-y border-[#2C3A2C] bg-[#182218]"
-      >
-        <div className="animate-kenspire-marquee flex w-max items-center gap-8 py-4 text-lg font-bold whitespace-nowrap text-[#D5DDD5] sm:text-xl">
-          {[...CLIENTS, ...CLIENTS].map((client, idx) => (
-            <span key={`${client}-${idx}`} className="flex items-center gap-8">
-              <span>{client}</span>
-              <span aria-hidden="true" className="text-sm text-[#D4B44C]">
-                •
-              </span>
-            </span>
-          ))}
-        </div>
-      </div>
-
       {/* Bottom Bar */}
-      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 pt-6 text-xs text-[#9BA89B] sm:px-8">
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 pt-12 text-xs text-[#9BA89B] sm:px-8">
         <div className="flex flex-wrap items-center gap-4">
           <Link
             href="#top"
@@ -181,21 +121,21 @@ export default function Footer() {
           <span>© 2026 Kenspire Advisors</span>
         </div>
 
-        <div className="font-heading flex flex-wrap items-center gap-6">
+        <div className="flex flex-wrap items-center gap-6">
           {SOCIAL_LINKS.map((link) => (
             <a
               key={link.label}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-[#39FF14]"
+              className="transition-colors hover:text-[rgb(200,245,90)]"
             >
               {link.label}
             </a>
           ))}
           <Link
             href="#top"
-            className="transition-colors hover:text-[#9ECC8D]"
+            className="transition-colors hover:text-[rgb(200,245,90)]"
           >
             Back to top ↑
           </Link>

@@ -1,0 +1,369 @@
+.tb-section {
+  --header: 76px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 100px 32px 0;
+  color: #e2f0e4;
+  font-family: var(--font-be-vietnam-pro), "Be Vietnam Pro", sans-serif;
+}
+
+.tb-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.tb-eyebrow {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgb(200, 245, 90);
+  font-weight: 600;
+}
+
+.tb-head h2 {
+  margin: 14px 0 0;
+  font-family: var(--font-laila), "Laila", sans-serif;
+  font-size: 75px;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.tb-head h2 span {
+  font-family: var(--font-laila), "Laila", sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  color: rgb(200, 245, 90);
+}
+
+.tb-head p {
+  margin: 0;
+  max-width: 360px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #fff;
+}
+
+.tb-run {
+  height: 420vh;
+}
+
+.tb-st {
+  position: sticky;
+  top: var(--header);
+  height: calc(100vh - var(--header));
+  height: calc(100svh - var(--header));
+  box-sizing: border-box;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: clip;
+}
+
+.tb-book {
+  position: relative;
+  margin: 0 auto;
+  flex: none;
+  container-type: inline-size;
+  aspect-ratio: 1040 / 660;
+  width: min(1040px, 96%, calc((100vh - var(--header) - 100px) * 1.575));
+  width: min(1040px, 96%, calc((100svh - var(--header) - 100px) * 1.575));
+}
+
+.tb-board {
+  position: absolute;
+  top: -0.8cqi;
+  bottom: -0.8cqi;
+  right: -0.8cqi;
+  background: #0a1f15;
+  border-radius: 1.4cqi;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+
+.tb-page {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 4.6cqi 4.6cqi 6cqi;
+  overflow: hidden;
+}
+
+.tb-page-cloth {
+  background: #12402c;
+  color: #ffffff;
+}
+
+.tb-page-paper-left {
+  background: linear-gradient(270deg, rgba(7, 20, 14, 0.16), transparent 10%) #fffdf7;
+  color: #07140e;
+}
+
+.tb-page-paper-right {
+  background: linear-gradient(90deg, rgba(7, 20, 14, 0.16), transparent 10%) #fffdf7;
+  color: #07140e;
+}
+
+.tb-folio {
+  position: absolute;
+  bottom: 2.4cqi;
+  font-size: 1cqi;
+  opacity: 0.6;
+}
+
+.tb-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 24px;
+}
+
+.tb-dots button {
+  width: 12px;
+  height: 12px;
+  border-radius: 99px;
+  border: 1.5px solid #e2f0e4;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.3s;
+}
+
+.tb-dots button.on {
+  width: 34px;
+  background: #e2f0e4;
+}
+
+/* Page inner styles */
+.tb-cover-frame {
+  position: absolute;
+  inset: 2.4cqi;
+  border: 1px solid rgba(200, 245, 90, 0.5);
+  border-radius: 0.6cqi;
+}
+
+.tb-cover-ribbon {
+  position: absolute;
+  top: 0;
+  right: 6cqi;
+  width: 2.4cqi;
+  height: 10cqi;
+  background: rgb(200, 245, 90);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+
+.tb-cover-inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tb-cover-logo {
+  align-self: flex-start;
+  background: #ffffff;
+  border-radius: 0.8cqi;
+  padding: 1cqi 1.5cqi;
+}
+
+.tb-cover-logo img {
+  display: block;
+  height: 4.6cqi;
+  width: auto;
+}
+
+.tb-cover-kicker {
+  font-size: 1.1cqi;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #8fb09c;
+}
+
+.tb-cover-title {
+  font-family: var(--font-laila), "Laila", sans-serif;
+  font-weight: 700;
+  font-size: 7cqi;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin-top: 1.4cqi;
+}
+
+.tb-cover-sub {
+  font-family: var(--font-laila), "Laila", sans-serif;
+  font-style: italic;
+  font-size: 2.6cqi;
+  color: rgb(200, 245, 90);
+  margin-top: 1.4cqi;
+}
+
+.tb-cover-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.05cqi;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.tb-cover-foot span:last-child {
+  color: rgb(200, 245, 90);
+}
+
+.tb-intro {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tb-intro-rule {
+  font-size: 1.05cqi;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding-bottom: 1.2cqi;
+  border-bottom: 1px solid #e6e0cc;
+}
+
+.tb-intro-title {
+  font-family: var(--font-laila), "Laila", sans-serif;
+  font-size: 3.5cqi;
+  line-height: 1.1;
+  margin-top: 4cqi;
+}
+
+.tb-intro-p {
+  font-size: 1.55cqi;
+  line-height: 1.55;
+  margin: 2.4cqi 0 0;
+}
+
+.tb-intro-tag {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 1cqi;
+  border: 1px dashed #07140e;
+  padding: 0.8cqi 1.2cqi;
+  border-radius: 0.4cqi;
+}
+
+.tb-quote {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tb-quote-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.05cqi;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding-bottom: 1.2cqi;
+  border-bottom: 1px solid #e6e0cc;
+}
+
+.tb-quote-mark {
+  font-family: var(--font-laila), "Laila", sans-serif;
+  font-size: 9cqi;
+  line-height: 0.65;
+  height: 4.6cqi;
+  margin-top: 3.4cqi;
+  color: rgb(200, 245, 90);
+}
+
+.tb-quote blockquote {
+  margin: 0;
+  font-family: var(--font-laila), "Laila", sans-serif;
+  font-size: 2.4cqi;
+  line-height: 1.25;
+}
+
+.tb-quote-who {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqi;
+}
+
+.tb-quote-av {
+  width: 4.8cqi;
+  height: 4.8cqi;
+  border-radius: 50%;
+  background: #07140e;
+  color: rgb(200, 245, 90);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.5cqi;
+  flex: none;
+}
+
+.tb-quote-name {
+  display: block;
+  font-weight: 700;
+  font-size: 1.5cqi;
+}
+
+.tb-quote-role {
+  display: block;
+  font-size: 1.25cqi;
+  opacity: 0.85;
+}
+
+.tb-back {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tb-back-kicker {
+  font-size: 1.05cqi;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #8fb09c;
+}
+
+.tb-back-title {
+  font-family: var(--font-laila), "Laila", sans-serif;
+  font-weight: 700;
+  font-size: 4.2cqi;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-top: 1.6cqi;
+}
+
+.tb-back-title span {
+  font-style: italic;
+  font-weight: 400;
+  color: rgb(200, 245, 90);
+}
+
+.tb-back-cta {
+  margin-top: 3.4cqi;
+  align-self: flex-start;
+  text-decoration: none;
+  background: rgb(200, 245, 90);
+  color: #07140e;
+  font-weight: 700;
+  font-size: 1.5cqi;
+  padding: 1.3cqi 2.2cqi;
+  border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  .tb-section {
+    padding: 64px 20px 0;
+  }
+
+  .tb-head h2 {
+    font-size: clamp(28px, 7.5vw, 52px);
+    line-height: 1.15;
+  }
+}

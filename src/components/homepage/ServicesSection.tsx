@@ -1,9 +1,10 @@
 "use client";
 
-import { KeyboardEvent, useState } from "react";
+import { useState } from "react";
 
 interface ServiceItem {
   g: 0 | 1;
+  no: string;
   n: string;
   t: string;
   k: string;
@@ -11,25 +12,19 @@ interface ServiceItem {
   nt?: string;
   q: string;
   o: string;
-  sl?: string;
-  st?: [string, string][];
-  ml: string;
+  st: [string, string][];
   m: [string, string[]][];
-  c?: [string, string, string, string | 0, string | 0, string[]];
+  c: [string, string, string, string | 0, string | 0, string[]];
 }
-
-const GROUPS = [
-  { title: "Strategy transformation", subtitle: "Decide where to go" },
-  { title: "Organisation transformation", subtitle: "Then actually get there" },
-];
 
 const SERVICES: ServiceItem[] = [
   {
     g: 0,
-    n: "Gap analysis",
+    no: "01",
+    n: "Business Strategy\nGap Analysis",
     t: "Business Strategy Gap Analysis & Way Forward",
     k: "Find the real gaps. Then the way forward.",
-    d: "Strategy transformation starts with understanding the real value potential of the business. We assess where you stand today, how value is created across your chain, and how you compare with the best in your industry, so the way forward is built on root causes, not symptoms.",
+    d: "Business strategy gap analysis measures the distance between where your business is today and where it could be. We assess your current performance, trace how value is created across your value chain and address the evolving needs of your end customer. This shows exactly where the gaps are and what’s causing them, so every decision is built on root causes, not symptoms.",
     q: "Why has growth stalled, and what is really causing it?",
     o: "A prioritised way-forward roadmap",
     st: [
@@ -42,16 +37,18 @@ const SERVICES: ServiceItem[] = [
         "How value is created, and lost, across every function.",
       ],
       [
-        "Benchmarking",
-        "A competitor benchmark study against industry best practices.",
+        "Industry Benchmarking",
+        "The industry benchmark study against industry best practices.",
       ],
       [
         "Gap & root-cause analysis",
         "What is really blocking growth, traced to its source.",
       ],
-      ["Way-forward roadmap", "A prioritised plan to close the gaps."],
+      [
+        "Way Forward Roadmap",
+        "A prioritized plan aligned with value to close the gaps."
+      ],
     ],
-    ml: "What you walk away with",
     m: [
       [
         "An honest picture of today",
@@ -79,13 +76,14 @@ const SERVICES: ServiceItem[] = [
       [
         "Vision, mission and core values that capture the business goals",
         "Market strategies for each category, with aligned financial projections",
-        "Integrated SOPs for all functions; reduced risk and aligned teams",
+
       ],
     ],
   },
   {
     g: 0,
-    n: "Strategic plan",
+    no: "02",
+    n: "Strategic\nBusiness Plan",
     t: "Long-Term Strategic Business Plan",
     k: "Redefine the growth path for the next five years.",
     d: "We redefine your future growth path: disrupting and redesigning the business model where needed, building a competitive edge for future relevance, and turning it into function-wise strategies and a roadmap with the numbers attached.",
@@ -96,7 +94,9 @@ const SERVICES: ServiceItem[] = [
         "SWOT & life-cycle mapping",
         "Where the business stands, and where it is in its life cycle.",
       ],
-      ["Visioning & goal setting", "Long-term goals the leadership team owns."],
+      [
+        "Mission and Values",
+        "Establishing clear vision, mission and values."],
       [
         "Business model design",
         "Redesigning how the business creates and captures value.",
@@ -107,41 +107,40 @@ const SERVICES: ServiceItem[] = [
       ],
       ["3/5-year roadmap", "Milestones, owners and the path to the goal."],
     ],
-    ml: "Planning instruments we put in place",
     m: [
       [
-        "Strategic Finance Planning (SFP)",
-        ["Long-term financial plan aligned with strategy"],
-      ],
-      ["Annual Business Planning (ABP)", ["Year-by-year targets and budgets"]],
-      [
-        "Budgetary Control & Cost Optimisation",
-        ["Budgets that are tracked, not filed"],
+        "Strategic Business Planning:",
+        ["Long-term business plan, aligned with finance."],
       ],
       [
-        "Designing Costing Solutions",
-        ["Know what every product really costs"],
+        "Annual Business Planning:",
+        ["Breaking down SBP into year-on-year targets."],
+      ],
+      [
+        "Budgetary Control and Cost Optimization:",
+        ["Budget aligned with ABP (Annual Business Plan)."],
       ],
     ],
     c: [
       "Auto components",
       "Long-term strategic business plan to 2030",
-      "An established tier II supplier of electrical and electronic components to the 2-wheeler and 4-wheeler industry, seeking a structured approach to long-term growth.",
+      "An established Tier 2 auto component manufacturer to the two-wheeler and four-wheeler industry seeking a structured approach to long-term growth.",
       0,
       0,
       [
         "Product-market strategies at division level across key categories",
-        "Year-on-year CAPEX plans signed off with clear accountability",
+        "Year-on-year capex and opex plans signed off with clear accountability",
         "Reduced risk and teams aligned to one organisational goal",
       ],
     ],
   },
   {
     g: 0,
-    n: "Market entry",
+    no: "03",
+    n: "Market Entry\nStrategy",
     t: "Market Entry Strategy",
-    k: "Enter new markets by decision, not by gamble.",
-    d: "We blend detailed market research (primary and secondary), organisational SWOT and life-cycle analysis, competitor landscape mapping and financial feasibility into a business strategy, then support and monitor its implementation.",
+    k: "Enter new markets by decision, not by instinct.",
+    d: "Our strategies are grounded in evidence, not assumptions. We combine insights on your market, your organization, and competitors with a rigorous check on financial viability, then guide and track implementation until the results arrive.",
     q: "Should we enter this market, and how?",
     o: "GTM framework and a phased entry plan",
     st: [
@@ -155,7 +154,6 @@ const SERVICES: ServiceItem[] = [
       ["GTM framework", "Channels, pricing and route to market."],
       ["Phased entry plan", "Entry in stages, with checkpoints."],
     ],
-    ml: "What you walk away with",
     m: [
       [
         "A market you understand",
@@ -185,7 +183,8 @@ const SERVICES: ServiceItem[] = [
   },
   {
     g: 0,
-    n: "Marketing",
+    no: "04",
+    n: "Market\nResearch",
     t: "Effective Marketing Strategy",
     k: "Marketing that starts with your DNA and ends in ROI.",
     d: "We start by understanding the dynamics and DNA of your organisation, then study how customers perceive you and how competitors are positioned, before building a brand position and a marketing plan judged on return, not reach.",
@@ -207,7 +206,6 @@ const SERVICES: ServiceItem[] = [
       ["Brand positioning", "The space only you can own."],
       ["ROI-focused marketing plan", "Spend tied to measurable return."],
     ],
-    ml: "What you walk away with",
     m: [
       [
         "Customer and competitor clarity",
@@ -236,13 +234,13 @@ const SERVICES: ServiceItem[] = [
   },
   {
     g: 1,
-    n: "Management",
-    t: "Management Transformation",
+    no: "05",
+    n: "Organization\nTransformation",
+    t: "Organization Transformation",
     k: "Discipline, accountability and systems that deliver growth.",
     d: "Management transformation builds the internal capability to execute the organisation’s vision. We install discipline, accountability and systems, creating an organisation that delivers growth, and stay through implementation until it runs on its own.",
     q: "How do we stop everything depending on a few people?",
     o: "A management system that runs without the founder",
-    sl: "How an engagement runs",
     st: [
       [
         "Study",
@@ -254,10 +252,9 @@ const SERVICES: ServiceItem[] = [
       ],
       [
         "Implementation",
-        "Integrated goal sheet management · MIS framework · Management Review Meetings (MRM) and Process Performance Management Tool (PPMT)",
+        "Integrated goal sheet management · MIS framework · Management Review Meetings (MRM) ",
       ],
     ],
-    ml: "The building blocks",
     m: [
       [
         "Business Management Framework",
@@ -281,7 +278,7 @@ const SERVICES: ServiceItem[] = [
       "Jewellery retail",
       "From family business to process-driven company",
       "A family-managed, second-generation jewellery retailer with a very large business and multiple branches across the state, needing to become a process-oriented company.",
-      "₹1,200 Cr → ₹4,000 Cr",
+      "₹600 Cr → ₹8500 Cr",
       "From 2015 to March 2024",
       [
         "A clear day-to-day process for enabling and monitoring sales",
@@ -292,13 +289,27 @@ const SERVICES: ServiceItem[] = [
   },
   {
     g: 1,
-    n: "Manufacturing & retail",
+    no: "06",
+    n: "Growth\nConsulting",
     t: "Manufacturing & Retail Excellence",
     k: "Leaner factories. Sharper stores.",
     d: "We have built and implemented manufacturing efficiency projects across industries and turned around consumer retail brands, delivering consistent growth in both the top line and the bottom line.",
     q: "Where are we losing money on the shop floor and the store floor?",
     o: "Leaner costs and inventory, stronger teams",
-    ml: "Toolkits we implement",
+    st: [
+      [
+        "Manufacturing Excellence",
+        "TPM, Manufacturing Systems & Effectiveness (MSE), and supply chain optimisation.",
+      ],
+      [
+        "Retail Excellence",
+        "Business strategy, marketing & sales, and store-level inventory control.",
+      ],
+      [
+        "Costing & People",
+        "SKU-level costing visibility, skill mapping, training, and performance management.",
+      ],
+    ],
     m: [
       [
         "Manufacturing Excellence",
@@ -341,95 +352,53 @@ const SERVICES: ServiceItem[] = [
   },
   {
     g: 1,
-    n: "IT · AIR°",
-    t: "IT Transformation · AIR°",
-    k: "Agile. Innovative. Resilient.",
-    d: "We enable technology adoption and transform the way business is managed and conducted, in line with your strategic vision, across software, infrastructure and security. Integrating IT strategy with business strategy models the whole ecosystem to support your growth roadmap.",
-    nt: "Kenspire has a long track record of advising and transforming organisations across industries through the right technology adoption and digitalisation initiatives.",
-    q: "Is our technology helping us grow, or holding us back?",
-    o: "IT aligned with strategy through AIR°",
-    ml: "The four pillars of AIR°",
-    m: [
-      [
-        "IT Strategy",
-        [
-          "Setting the IT vision and mission",
-          "Applications and platform strategy",
-          "Organisation planning: an outcome-oriented structure",
-          "Change management",
-        ],
-      ],
-      [
-        "Operational Excellence",
-        [
-          "Automation: process, office, analytics and data visibility",
-          "IT application and infra: applications, platforms, LAN, WAN, wireless, servers, storage",
-          "Procurement and partnering: cloud (IaaS, SaaS, PaaS, DaaS), outsourcing, product selection, contracts and AMC management",
-        ],
-      ],
-      [
-        "IT & Cyber Security",
-        [
-          "Security audit and gap assessment",
-          "Vulnerability assessment",
-          "Orchestration and automation Security Operations Center (SOC)",
-          "Policy management",
-        ],
-      ],
-      [
-        "Digital Transformation",
-        [
-          "Digital shop floor",
-          "Connected machines and people",
-          "Customer intelligence",
-          "Secured processes and machines",
-        ],
-      ],
-    ],
-  },
-  {
-    g: 1,
-    n: "Finance",
+    no: "07",
+    n: "Financial\nTransformation",
     t: "Financial Transformation",
     k: "A strong financial foundation for growth.",
-    d: "We build a strong foundation for financial management through a planned, disciplined approach guided by corporate governance principles and statutory compliance, designing and implementing long-term financial planning that helps organisations scale with consistent top-line and bottom-line growth.",
-    nt: "Led by professionals with 25+ years of finance leadership across manufacturing, infrastructure, start-ups and IT, including 6+ years across the Middle East and North Africa.",
+    d: "We build financial foundations that are compliant, well governed, and made to last. Our long term financial planning helps you scale with revenue and profit that rise steadily together.",
+
     q: "Is our financial foundation strong enough for the growth we want?",
     o: "Financial roadmap, controls and models",
-    ml: "The building blocks",
+    st: [
+      [
+        "Corporate Strategy",
+        "Strategic financial roadmap, risk mitigation, and tax-efficient structures.",
+      ],
+      [
+        "Corporate Finance",
+        "Cash flow management, working capital appraisal, and lender management.",
+      ],
+      [
+        "Financial Control & Compliance",
+        "Internal controls, SKU-wise costing, and supplier contract validation.",
+      ],
+      [
+        "Strategic Financial Planning",
+        "P&L, balance sheet & cash flow modelling, and Annual Business Planning.",
+      ],
+    ],
     m: [
       [
         "Corporate Strategy",
         [
           "A strategic financial roadmap aligned with business goals",
-          "Risk assessment and mitigation",
-          "Maximising shareholder value",
+
           "Tax-efficient strategies and structures",
-        ],
-      ],
-      [
-        "Corporate Finance",
-        [
-          "Efficient cash flow management",
-          "Appraisal of working capital, term loans and refinancing; lender management",
-          "Conceptualising and formalising business plans",
         ],
       ],
       [
         "Financial Control & Compliance",
         [
           "Robust internal financial controls and safeguarding of assets",
-          "Product and SKU-wise costing and profitability management",
-          "Validating contractual terms with suppliers, contractors and service providers",
+
         ],
       ],
       [
         "Strategic Financial Planning",
         [
           "Financial modelling: P&L, balance sheet and cash flow projections",
-          "Scenario and sensitivity analysis",
-          "Budgeting and forecast framework; Annual Business Planning",
-          "Connecting business strategy with financial strategy",
+
         ],
       ],
     ],
@@ -450,241 +419,310 @@ const SERVICES: ServiceItem[] = [
 
 export default function ServicesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [subTabIndex, setSubTabIndex] = useState(0);
+  const [openAcc, setOpenAcc] = useState<{
+    ap: boolean;
+    mod: boolean;
+    cs: boolean;
+  }>({ ap: true, mod: false, cs: false });
 
   const service = SERVICES[activeIndex];
-  const steps: [string, string][] =
-    service.st ||
-    service.m.map((mod) => [mod[0], mod[1].slice(0, 2).join(" · ")]);
+  const category =
+    service.g === 0 ? "Strategy Transformation" : "Organisation Transformation";
+  const stamp = service.g === 0 ? "STRATEGY" : "ORGANISATION";
 
-  const approachTitle =
-    service.sl ||
-    (service.st ? "Our approach, step by step" : "How we approach it");
-
-  const subTabs = [
-    { key: "steps", label: approachTitle },
-    { key: "mods", label: service.ml },
-    ...(service.c ? [{ key: "case", label: "Evidence on file" }] : []),
-  ];
-
-  const safeSubIndex = subTabIndex >= subTabs.length ? 0 : subTabIndex;
-  const activeSubKey = subTabs[safeSubIndex].key;
-
-  const handleTabKeyDown = (
-    e: KeyboardEvent<HTMLButtonElement>,
-    selector: string
-  ) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const container = e.currentTarget.closest("[role='tablist']");
-    if (!container) return;
-    const buttons = Array.from(
-      container.querySelectorAll<HTMLButtonElement>(selector)
-    );
-    const current = buttons.indexOf(e.currentTarget);
-    if (current < 0) return;
-    e.preventDefault();
-    const next =
-      e.key === "ArrowRight"
-        ? (current + 1) % buttons.length
-        : (current + buttons.length - 1) % buttons.length;
-    buttons[next].focus();
-    buttons[next].click();
+  const toggleAcc = (key: "ap" | "mod" | "cs") => {
+    setOpenAcc((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
   return (
-    <section className="home-services-wrap" id="services">
-      <header className="home-services-head">
-        <div>
-          <div className="home-services-eyebrow">
-            Service offerings — from the Kenspire archive
+    <section id="services" className="kx-section">
+      <div className="kx-header">
+        <div className="kx-header-left">
+          <div className="kx-eyebrow">
+            Service Offering: What You Face, How We Fix
           </div>
-          <h2>Two disciplines. Eight files. One structured way to grow</h2>
+          <h2>
+            Two lenses, <em>eight </em> files. Achieve structured and sustainable growth.  </h2>
         </div>
-        <p>
-          Strategy Transformation decides where the business should go. Organisation Transformation builds the company that gets it there. Each file holds a question, a method and the proof.
-        </p>
-      </header>
+        <div className="kx-header-right">
 
-      <div className="home-services-grid">
-        <div
-          className="home-services-rail"
-          role="tablist"
-          aria-orientation="horizontal"
-          aria-label="Service files"
-        >
-          {GROUPS.map((group, gi) => (
-            <div key={group.title} className="home-services-grp">
-              <p className="home-services-gh">
-                {group.title}
-                <span>{group.subtitle}</span>
-              </p>
-              {SERVICES.map((item, idx) =>
-                item.g === gi ? (
-                  <button
-                    key={item.n}
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === activeIndex}
-                    onClick={(e) => {
-                      setActiveIndex(idx);
-                      setSubTabIndex(0);
-                      e.currentTarget.scrollIntoView({
-                        behavior: "smooth",
-                        inline: "center",
-                        block: "nearest",
-                      });
-                    }}
-                    onKeyDown={(e) => handleTabKeyDown(e, ".home-services-tab")}
-                    className="home-services-tab"
-                  >
-                    {item.n}
-                  </button>
-                ) : null
-              )}
-            </div>
-          ))}
+          <div aria-hidden="true" className="kx-pull">
+            <em>pull a tab to open a file ↓</em>
+          </div>
         </div>
+      </div>
 
-        <article
-          key={activeIndex}
-          className="home-services-panel home-services-in"
-          role="tabpanel"
-          aria-label={service.t}
-        >
-          <div className="home-services-panel-grid">
-            <div className="home-services-panel-left">
-              <h3>{service.t}</h3>
-              <p className="home-services-tag">{service.k}</p>
-              <p className="home-services-desc">{service.d}</p>
-              {service.nt && <p className="home-services-note">{service.nt}</p>}
-
-
-
-              <div
-                className="home-services-sub"
-                role="tablist"
-                aria-label="Inside this file"
-              >
-                {subTabs.map((tab, idx) => (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === safeSubIndex}
-                    onClick={(e) => {
-                      setSubTabIndex(idx);
-                      e.currentTarget.scrollIntoView({
-                        behavior: "smooth",
-                        inline: "center",
-                        block: "nearest",
-                      });
-                    }}
-                    onKeyDown={(e) => handleTabKeyDown(e, ".home-services-st")}
-                    className="home-services-st"
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="home-services-body">
-                {activeSubKey === "steps" && (
-                  <ol className="home-services-steps">
-                    {steps.map((step, idx) => (
-                      <li key={step[0]}>
-                        <i>{idx + 1}</i>
-                        <div>
-                          <b>{step[0]}</b>
-                          <span>{step[1]}</span>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                )}
-
-                {activeSubKey === "mods" && (
-                  <div className="home-services-mods">
-                    {service.m.map((mod) => (
-                      <div key={mod[0]}>
-                        <h4>{mod[0]}</h4>
-                        <ul>
-                          {mod[1].map((bullet) => (
-                            <li key={bullet}>{bullet}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {activeSubKey === "case" && service.c && (
-                  <div className="home-services-case">
-                    <small>{service.c[0]}</small>
-                    <h4>{service.c[1]}</h4>
-                    <p>{service.c[2]}</p>
-                    {service.c[3] ? (
-                      <div className="home-services-stat">
-                        <b>{service.c[3]}</b>
-                        <span>{service.c[4]}</span>
-                      </div>
-                    ) : null}
-                    <h5>What the client got</h5>
-                    <ul>
-                      {service.c[5].map((outcome) => (
-                        <li key={outcome}>{outcome}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <aside className="home-services-papers" aria-label="File summary">
-              <div className="home-services-paper home-services-paper-green">
-                <span
-                  className="home-services-pin home-services-pin-green"
-                  aria-hidden="true"
-                />
-                <div className="home-services-paper-kicker">
-                  THE QUESTION ON THE TABLE
-                </div>
-                <blockquote className="home-services-paper-quote">
-                  “{service.q}”
-                </blockquote>
-                <div className="home-services-paper-output">
-                  <span>OUTPUT →</span> {service.o}
-                </div>
-              </div>
-
-              <div className="home-services-paper home-services-paper-yellow">
-                <span
-                  className="home-services-pin home-services-pin-yellow"
-                  aria-hidden="true"
-                />
-                <div className="home-services-paper-kicker">
-                  CONTENTS OF THIS FILE
-                </div>
-                <ul className="home-services-paper-list">
-                  {service.m.map((mod, idx) => (
-                    <li key={mod[0]}>
-                      <span className="home-services-paper-num">
-                        B.{idx + 1}
-                      </span>
-                      <span>{mod[0]}</span>
-                    </li>
-                  ))}
-                </ul>
+      <div className="kx-tabs-row">
+        <div className="kx-group">
+          <div className="kx-group-label">
+            Strategy Transformation : <span> From Stuck to Sorted</span>
+          </div>
+          <p>
+            Stop guessing and start scaling. We uncover the exact constraints slowing your momentum and engineer targeted strategies built to accelerate revenue and market share.
+          </p>
+          <div className="kx-tabs" role="tablist" aria-label="Strategy files">
+            {SERVICES.filter((s) => s.g === 0).map((s) => {
+              const idx = Number(s.no) - 1;
+              return (
                 <button
+                  key={s.no}
                   type="button"
-                  onClick={() => setSubTabIndex(1)}
-                  className="home-services-paper-btn"
+                  role="tab"
+                  aria-selected={idx === activeIndex}
+                  onClick={(e) => {
+                    setActiveIndex(idx);
+                    setOpenAcc({ ap: true, mod: false, cs: false });
+                    e.currentTarget.scrollIntoView({
+                      behavior: "smooth",
+                      inline: "center",
+                      block: "nearest",
+                    });
+                  }}
+                  className="kx-tab"
                 >
-                  Read section B &gt;
+
+                  <span className="kx-tab-title">{s.n}</span>
                 </button>
-              </div>
-            </aside>
+              );
+            })}
           </div>
-        </article>
+        </div>
+
+        <div className="kx-group">
+          <div className="kx-group-label">
+            Management Transformation : <span>From Chaos to Clarity</span>
+          </div>
+          <p>
+            Better processes empower people. We transform how organizations work, driving total clarity, frictionless efficiency, and higher productivity at every level.
+          </p>
+          <div
+            className="kx-tabs"
+            role="tablist"
+            aria-label="Organisation files"
+          >
+            {SERVICES.filter((s) => s.g === 1).map((s) => {
+              const idx = Number(s.no) - 1;
+              return (
+                <button
+                  key={s.no}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === activeIndex}
+                  onClick={(e) => {
+                    setActiveIndex(idx);
+                    setOpenAcc({ ap: true, mod: false, cs: false });
+                    e.currentTarget.scrollIntoView({
+                      behavior: "smooth",
+                      inline: "center",
+                      block: "nearest",
+                    });
+                  }}
+                  className="kx-tab"
+                >
+
+                  <span className="kx-tab-title">{s.n}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div
+        key={activeIndex}
+        role="tabpanel"
+        aria-label={service.t}
+        className="kx-folder"
+      >
+        <div className="kx-folder-inner">
+          <div className="kx-doc-wrap">
+            <div className="kx-doc">
+              <div className="kx-doc-meta">
+                <span>Kenspire Advisors · File {service.no} / 07</span>
+                <span>{category}</span>
+              </div>
+              <h3>{service.t}</h3>
+              <p className="kx-tagline">{service.k}</p>
+              <p className="kx-desc">{service.d}</p>
+              {service.nt && (
+                <p className="kx-note">
+                  <b>NB.</b>
+                  {service.nt}
+                </p>
+              )}
+
+              <div className="kx-accordions">
+                {/* A. Our Approach */}
+                <div className="kx-acc-item">
+                  <button
+                    type="button"
+                    aria-expanded={openAcc.ap}
+                    onClick={() => toggleAcc("ap")}
+                    className="kx-acc-btn"
+                  >
+                    <span className="kx-acc-left">
+                      <span className="kx-acc-key">A.</span>
+                      <span className="kx-acc-title">
+                        {service.g === 1
+                          ? "How an engagement runs"
+                          : "Our Approach"}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`kx-acc-sign ${openAcc.ap ? "is-open" : ""}`}
+                    >
+                      +
+                    </span>
+                  </button>
+                  {openAcc.ap && (
+                    <div className="kx-acc-body">
+                      <ol className="kx-steps">
+                        {service.st.map((step, idx) => (
+                          <li key={step[0]}>
+                            <span className="kx-step-num">
+                              {String(idx + 1).padStart(2, "0")}
+                            </span>
+                            <div>
+                              <span className="kx-step-h">{step[0]}</span>
+                              <span className="kx-step-d">{step[1]}</span>
+                            </div>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+                </div>
+
+                {/* B. What You Walk Away With */}
+                <div className="kx-acc-item">
+                  <button
+                    type="button"
+                    aria-expanded={openAcc.mod}
+                    onClick={() => toggleAcc("mod")}
+                    className="kx-acc-btn"
+                  >
+                    <span className="kx-acc-left">
+                      <span className="kx-acc-key">B.</span>
+                      <span className="kx-acc-title">
+                        {service.g === 1
+                          ? "The building blocks"
+                          : service.no === "02"
+                            ? "The Instruments We Put in Place"
+                            : "What You Walk Away With"}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`kx-acc-sign ${openAcc.mod ? "is-open" : ""}`}
+                    >
+                      +
+                    </span>
+                  </button>
+                  {openAcc.mod && (
+                    <div className="kx-acc-body">
+                      <div className="kx-mods">
+                        {service.m.map((mod, idx) => (
+                          <div key={mod[0]}>
+                            <div className="kx-mod-head">
+                              <span className="kx-mod-num">
+                                {service.no === "02"
+                                  ? `${["A", "B", "C"][idx] ?? idx + 1}.`
+                                  : `B.${idx + 1}`}
+                              </span>
+                              <span className="kx-mod-title">{mod[0]}</span>
+                            </div>
+                            {mod[1].map((pt) => (
+                              <div key={pt} className="kx-mod-pt">
+                                <span className="kx-mod-dash">—</span>
+                                <span>{pt}</span>
+                              </div>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* C. Evidence on File */}
+                <div className="kx-acc-item">
+                  <button
+                    type="button"
+                    aria-expanded={openAcc.cs}
+                    onClick={() => toggleAcc("cs")}
+                    className="kx-acc-btn"
+                  >
+                    <span className="kx-acc-left">
+                      <span className="kx-acc-key">C.</span>
+                      <span className="kx-acc-title">
+                        {service.g === 1
+                          ? "Evidence on file"
+                          : "Evidence on File"}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`kx-acc-sign ${openAcc.cs ? "is-open" : ""}`}
+                    >
+                      +
+                    </span>
+                  </button>
+                  {openAcc.cs && (
+                    <div className="kx-acc-body">
+                      <div className="kx-case-top">
+                        <div className="kx-case-main">
+                          <div className="kx-case-tag">{service.c[0]}</div>
+                          <div className="kx-case-title">{service.c[1]}</div>
+                          <p className="kx-case-brief">{service.c[2]}</p>
+                        </div>
+                        {service.c[3] ? (
+                          <div className="kx-case-stat">
+                            <div className="kx-case-stat-kicker">
+                              Result on file
+                            </div>
+                            <div className="kx-case-stat-val">
+                              {service.c[3]}
+                            </div>
+                            <div className="kx-case-stat-sub">
+                              {service.c[4]}
+                            </div>
+                          </div>
+                        ) : null}
+                      </div>
+                      <div className="kx-case-outcomes">
+                        <div className="kx-case-outcomes-h">
+                          What the client got
+                        </div>
+                        {service.c[5].map((pt) => (
+                          <div key={pt} className="kx-case-outcome-item">
+                            {pt}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside className="kx-side" aria-label="File summary">
+            <div className="kx-note-card kx-note-dark">
+              <div className="kx-note-kicker">THE QUESTION ON THE TABLE</div>
+              <blockquote className="kx-note-quote">“{service.q}”</blockquote>
+              <div className="kx-note-output">
+                <b>OUTPUT →</b> {service.o}
+              </div>
+            </div>
+
+            <div className="kx-note-caption">
+              ↖ every engagement starts with a question like this
+            </div>
+
+
+          </aside>
+        </div>
       </div>
     </section>
   );

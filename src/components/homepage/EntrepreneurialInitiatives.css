@@ -1,0 +1,214 @@
+.ei-section {
+  --l: rgb(200, 245, 90);
+  color: #e2f0e4;
+  font-family: var(--font-be-vietnam-pro), "Be Vietnam Pro", sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 110px 32px 0;
+  box-sizing: border-box;
+}
+
+.ei-section * {
+  box-sizing: border-box;
+}
+
+.ei-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.ei-section small {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #c8f55a;
+  font-weight: 600;
+}
+
+.ei-section h2 {
+  margin: 14px 0 0;
+  font-family: var(--font-laila), "Laila", sans-serif;
+  font-weight: 500;
+  font-size: 75px;
+  line-height: 1.05;
+}
+
+.ei-section h2 em {
+  font-family: var(--font-laila), "Laila", sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--l);
+}
+
+.ei-top p {
+  margin: 16px 0 0;
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+.ei-btn {
+  background: var(--l);
+  color: #07140e;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 16px 26px;
+  border-radius: 99px;
+}
+
+.ei-gr {
+  position: relative;
+  height: 300px;
+  margin-top: 40px;
+  border-bottom: 1px solid #2c4a38;
+  background: repeating-linear-gradient(#21402f 0 1px,
+      transparent 1px 75px);
+}
+
+.ei-gr svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes ei-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.ei-ln {
+  position: absolute;
+  inset: 0;
+  animation: ei-draw linear both;
+  animation-timeline: view();
+  animation-range: entry 30% cover 50%;
+}
+
+.ei-pt {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  border-radius: 50%;
+  background: #07140e;
+  border: 4px solid var(--l);
+}
+
+.ei-pt b {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-laila), "Laila", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  white-space: nowrap;
+}
+
+.ei-ax {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  font-size: 12px;
+  color: #8fb09c;
+}
+
+.ei-cols {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.ei-col {
+  padding: 18px 16px 0;
+  text-align: center;
+}
+
+.ei-col h3 {
+  display: none;
+}
+
+.ei-col p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #b9ccc0;
+}
+
+.ei-col small {
+  color: var(--l);
+}
+
+.ei-sme {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid #21402f;
+}
+
+.ei-sme span {
+  border: 1px solid #2c4a38;
+  border-radius: 99px;
+  padding: 9px 16px;
+  font-size: 13px;
+}
+
+.ei-sme a {
+  color: var(--l);
+  font-weight: 700;
+  text-decoration: none;
+  margin-right: 8px;
+}
+
+@media (max-width: 900px) {
+  .ei-section h2 {
+    font-size: clamp(28px, 7.5vw, 52px);
+    line-height: 1.15;
+  }
+}
+
+@media (max-width: 760px) {
+  .ei-section {
+    padding: 64px 20px 0;
+  }
+
+  .ei-gr {
+    display: none;
+  }
+
+  .ei-cols {
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+
+  .ei-col {
+    text-align: left;
+    padding: 0 0 28px 24px;
+    border-left: 3px solid var(--l);
+  }
+
+  .ei-col h3 {
+    display: block;
+    font-family: var(--font-laila), "Laila", sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    margin: 4px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ei-ln {
+    animation: none;
+    clip-path: none;
+  }
+}

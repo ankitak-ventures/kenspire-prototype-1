@@ -1,41 +1,13 @@
-const WORDS = [
-  { text: "Most", highlight: false },
-  { text: "businesses", highlight: false },
-  { text: "don’t", highlight: false },
-  { text: "have", highlight: false },
-  { text: "a", highlight: false },
-  { text: "growth", highlight: false },
-  { text: "problem.", highlight: false },
-  { text: "They", highlight: false },
-  { text: "have", highlight: false },
-  { text: "a", highlight: false },
-  { text: "structure", highlight: true },
-  { text: "problem.", highlight: false },
-  { text: "For", highlight: false },
-  { text: "30", highlight: false },
-  { text: "years,", highlight: false },
-  { text: "Kenspire", highlight: false },
-  { text: "has", highlight: false },
-  { text: "helped", highlight: false },
-  { text: "founders", highlight: false },
-  { text: "turn", highlight: false },
-  { text: "instinct", highlight: false },
-  { text: "into", highlight: false },
-  { text: "systems,", highlight: true },
-  { text: "families", highlight: false },
-  { text: "into", highlight: false },
-  { text: "institutions,", highlight: true },
-  { text: "and", highlight: false },
-  { text: "ambition", highlight: false },
-  { text: "into", highlight: false },
-  { text: "numbers", highlight: false },
-  { text: "that", highlight: false },
-  { text: "show", highlight: false },
-  { text: "up", highlight: false },
-  { text: "on", highlight: false },
-  { text: "the", highlight: false },
-  { text: "P&L.", highlight: true },
-];
+const TEXT =
+  "You are working harder than ever, but the business still depends on you. Even if revenue moves, profit doesn’t, and you’re stuck at the same level. Kenspire has spent 30 years fixing exactly this. For founders and family businesses like yours, we turn instinct into *systems,* families into *institutions,* and ambition into numbers that show up beyond your *P&L* and *balance* *sheet.*";
+
+const WORDS = TEXT.split(" ").map((token) => {
+  const highlight = token.startsWith("*") && token.endsWith("*");
+  return {
+    text: token.replace(/\*/g, ""),
+    highlight,
+  };
+});
 
 export default function WhatWeBelieve() {
   const total = WORDS.length;
