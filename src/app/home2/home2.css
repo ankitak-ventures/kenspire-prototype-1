@@ -1,0 +1,241 @@
+/* Home2 Light Theme — strictly isolated to .home2-page, .home2-header, .home2-footer */
+
+/* Header light theme */
+header.home2-header {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-bottom-color: rgba(17, 17, 17, 0.1) !important;
+}
+
+header.home2-header nav a {
+  color: #111111 !important;
+}
+
+header.home2-header nav>div {
+  background: #f3f4f6 !important;
+  border-color: rgba(17, 17, 17, 0.1) !important;
+}
+
+header.home2-header nav>div a:hover {
+  background: #e5e7eb !important;
+  color: #111111 !important;
+}
+
+header.home2-header .kenspire-cta-btn {
+  color: #141d14 !important;
+}
+
+header.home2-header .kenspire-cta-btn:hover {
+  color: #ffffff !important;
+}
+
+/* Section backgrounds -> pure white (#FFFFFF) */
+.home2-page,
+.home2-page .home-hero-section,
+.home2-page .home-counters-section,
+.home2-page .home-believe-section,
+.home2-page .kx-section,
+.home2-page .kd-section,
+.home2-page .home-ledger-section,
+.home2-page .csf-section,
+.home2-page .tb-section,
+.home2-page .tm-section,
+.home2-page .ei-section,
+.home2-page .eo-section,
+.home2-page .cr-section,
+.home2-page .clm-section {
+  background: #ffffff !important;
+  color: #111111 !important;
+}
+
+/* 1. Light-background text -> crisp black (#111111) / dark grey (#333333) */
+.home2-page .home-hero-h1,
+.home2-page .home-believe-statement,
+.home2-page .home-believe-word,
+.home2-page .kx-header-left h2,
+.home2-page .kd-section h2,
+.home2-page .home-ledger-top h2,
+.home2-page .csf-header h2,
+.home2-page .tb-head h2,
+.home2-page .tm-section h2,
+.home2-page .ei-top h2,
+.home2-page .eo-sec h2,
+.home2-page .cr-ct,
+.home2-page .home-counters-value,
+.home2-page .home-counters-num,
+.home2-page .eo-row,
+.home2-page .eo-row span,
+.home2-page .eo-g b,
+.home2-page .ei-col h3,
+.home2-page .csf-row-title,
+.home2-page .tm-hd h2 {
+  color: #111111 !important;
+}
+
+.home2-page .home-hero-sub,
+.home2-page .home-counters-label,
+.home2-page .home-ledger-intro,
+.home2-page .kd-p,
+.home2-page .tb-head p,
+.home2-page .tm-hd p,
+.home2-page .ei-top p,
+.home2-page .ei-col p,
+.home2-page .eo-top p,
+.home2-page .eo-g small,
+.home2-page .eo-g p,
+.home2-page .csf-header p,
+.home2-page .csf-row-sub,
+.home2-page .cr-sub,
+.home2-page .kx-header-right p {
+  color: #333333 !important;
+}
+
+/* 2. Dark boxes/cards -> keep dark background, ensure white/light text */
+.home2-page .kd-card h3,
+.home2-page .kd-card p {
+  color: #111111 !important;
+}
+
+.home2-page .home-ledger-mood-card,
+.home2-page .home-ledger-card-mood,
+.home2-page .home-ledger-card-note,
+.home2-page .home-ledger-kpi-dark .home-ledger-kpi-val,
+.home2-page .tm-dc h3,
+.home2-page .tm-dc p,
+.home2-page .tm-cc h3,
+.home2-page .tm-cc p,
+.home2-page .ei-note-q,
+.home2-page .eo-gc h3,
+.home2-page .eo-gc p {
+  color: #ffffff !important;
+}
+
+/* Footer: white background + dark text on white, white text inside dark Let's Talk box */
+footer.home2-footer {
+  background: #ffffff !important;
+  color: #111111 !important;
+  border-top: 1px solid rgba(17, 17, 17, 0.1) !important;
+}
+
+footer.home2-footer>div>div:not(:first-child) p,
+footer.home2-footer>div>div:not(:first-child) a,
+footer.home2-footer>div>div:not(:first-child) span,
+footer.home2-footer>div>div:not(:first-child) h3 {
+  color: #333333 !important;
+}
+
+footer.home2-footer>div>div:first-child h2,
+footer.home2-footer>div>div:first-child p {
+  color: #ffffff !important;
+}
+
+.kx-group-label {
+  letter-spacing: .1em;
+  color: black;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.kx-group-label span {
+  text-transform: none;
+  letter-spacing: 0;
+  color: black;
+  font-size: 15px;
+}
+
+/* Case Studies on /home2: black arrows on white, white headings on dark folder cards */
+.home2-page .csf-btn,
+.home2-page .csf-btn svg {
+  color: #111111 !important;
+}
+
+.home2-page .csf-card h3 {
+  color: #ffffff !important;
+}
+
+/* Case Studies on /home2: black arrows on white, white headings on dark folder cards */
+.home2-page .csf-btn,
+.home2-page .csf-btn svg {
+  color: #111111 !important;
+}
+
+.home2-page .csf-card h3 {
+  color: #ffffff !important;
+}
+
+.csf-nav button {
+  color: black !important;
+  cursor: pointer;
+  background: none;
+  border: 1px solid #2c4436;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  transition: border-color .2s, color .2s;
+}
+
+/* Team first dark card on /home2: make SK and Director/01 white */
+.home2-page .tm-dc:first-child .tm-big,
+.home2-page .tm-dc:first-child .tm-dtop,
+.home2-page .tm-dc:first-child .tm-dtop span {
+  color: #ffffff !important;
+}
+
+/* Team first dark card on /home2: make SK and Director/01 white */
+.home2-page .tm-dc:first-child .tm-big,
+.home2-page .tm-dc:first-child .tm-dtop,
+.home2-page .tm-dc:first-child .tm-dtop span {
+  color: #ffffff !important;
+}
+
+.eo-num {
+  color: black;
+}
+
+.tm-chip b {
+  font-size: 15px;
+  display: block;
+  color: white;
+}
+
+.tm-lb {
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  color: white;
+}
+
+p.ei-note-q {
+  color: white !important;
+}
+
+/* Entrepreneurial Initiatives right sticky note on /home2: white text */
+.home2-page .ei-top .ei-note-q,
+.home2-page .ei-top .ei-note-a {
+  color: #ffffff !important;
+}
+
+/* Entrepreneurial Initiatives right sticky note on /home2: white text */
+.home2-page .ei-top .ei-note-q,
+.home2-page .ei-top .ei-note-a {
+  color: #ffffff !important;
+}
+
+.eo-gs p {
+  color: black !important;
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.eo-gs b {
+  margin-top: 8px;
+  font-size: 13px;
+  display: block;
+  color: black !important;
+}
+
+.home-ledger-yb {
+  color: black !important;
+}

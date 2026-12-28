@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 const NAV_LINKS = [
   { label: "Services", href: "#services" },
@@ -13,13 +14,52 @@ const NAV_LINKS = [
 ];
 
 export default function Header() {
+  const pathname = usePathname();
+  const isHome2 = pathname?.startsWith("/home2");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [showSticky, setShowSticky] = useState(false);
+  const reachedFooterRef = useRef(false);
+  const lastScrollYRef = useRef(0);
+
+  useEffect(() => {
+    lastScrollYRef.current = window.scrollY;
+
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollYRef.current;
+
+      const footer = document.querySelector("footer");
+      if (footer) {
+        const rect = footer.getBoundingClientRect();
+        if (rect.top <= window.innerHeight + 120) {
+          reachedFooterRef.current = true;
+        }
+      }
+
+      if (currentY <= 120) {
+        reachedFooterRef.current = false;
+        setShowSticky(false);
+      } else if (delta < -6 && reachedFooterRef.current) {
+        setShowSticky(true);
+      } else if (delta > 6) {
+        setShowSticky(false);
+      }
+
+      lastScrollYRef.current = currentY;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const headerClasses = `${isHome2 ? "home2-header " : ""}${
+    showSticky
+      ? "fixed top-0 left-0 right-0 z-50 border-b border-[#2C3A2C] bg-[#141D14]/95 backdrop-blur-md transition-transform duration-300 ease-out translate-y-0"
+      : "relative border-b border-[#2C3A2C] bg-[#141D14]/90 backdrop-blur-md"
+  }`;
 
   return (
-    <header
-      id="top"
-      className="relative border-b border-[#2C3A2C] bg-[#141D14]/90 backdrop-blur-md"
-    >
+    <header id="top" className={headerClasses}>
       <nav
         aria-label="Main"
         className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8"

@@ -6035,3 +6035,57 @@
   width: 100%;
   height: auto;
 }
+
+.home-ledger-ig-enter {
+  animation: home-ledger-ig-fade 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-ledger-ig-flow {
+  animation: home-ledger-ig-dash 1.8s linear infinite;
+}
+
+.home-ledger-ig-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: home-ledger-ig-ring 2.4s ease-in-out infinite;
+}
+
+.home-ledger-ig-draw {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: home-ledger-ig-line 0.7s ease-out forwards;
+}
+
+@keyframes home-ledger-ig-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes home-ledger-ig-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@keyframes home-ledger-ig-ring {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 0.45;
+  }
+}
+
+@keyframes home-ledger-ig-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

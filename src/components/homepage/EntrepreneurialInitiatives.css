@@ -16,7 +16,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
   gap: 24px;
 }
 
@@ -210,5 +210,101 @@
   .ei-ln {
     animation: none;
     clip-path: none;
+  }
+}
+
+.ei-top-left {
+  flex: 1 1 480px;
+  min-width: 0;
+}
+
+.ei-top-left .ei-btn {
+  display: inline-flex;
+  margin-top: 24px;
+}
+
+.ei-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+  flex: 0 1 320px;
+}
+
+.ei-note {
+  position: relative;
+  width: 100%;
+  padding: 20px 18px 16px;
+  border-radius: 12px;
+  background: #102418;
+  border: 1px solid rgba(184, 216, 107, 0.35);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.ei-note-1 {
+  transform: rotate(-1.5deg);
+}
+
+.ei-note-2 {
+  transform: rotate(1.5deg);
+}
+
+.ei-note:hover {
+  transform: translateY(-3px);
+  border-color: rgba(184, 216, 107, 0.7);
+}
+
+.ei-note-pin {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #b8d86b;
+  box-shadow: 0 0 0 3px rgba(184, 216, 107, 0.2);
+}
+
+.ei-note-q {
+  margin: 6px 0 8px;
+  font-family: var(--font-laila), "Laila", serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: #f2f5f0;
+}
+
+.ei-note-a {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #b8d86b;
+}
+
+@media (max-width: 900px) {
+  .ei-notes {
+    width: 100%;
+    flex: 1 1 100%;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ei-notes {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ei-note {
+    width: 100%;
+    flex: none;
+  }
+
+  .ei-note-1,
+  .ei-note-2 {
+    transform: none;
   }
 }

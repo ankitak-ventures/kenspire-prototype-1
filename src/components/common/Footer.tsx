@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const OFFICES = [
   {
@@ -40,10 +43,13 @@ const SOCIAL_LINKS = [
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
+  const isHome2 = pathname?.startsWith("/home2");
+
   return (
     <footer
       id="contact"
-      className="overflow-hidden bg-[#141D14] pt-16 pb-8 sm:pt-20"
+      className={`${isHome2 ? "home2-footer " : ""}overflow-hidden bg-[#141D14] pt-16 pb-8 sm:pt-20`}
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         {/* Let's Talk Box (from call-back-section.html) */}

@@ -36,27 +36,40 @@ export default function EntrepreneurialInitiatives() {
   return (
     <section id="initiatives" className="ei-section">
       <div className="ei-top">
-        <div>
+        <div className="ei-top-left">
           <small>Entrepreneurial initiatives</small>
           <h2>
-            Idea to Series A
+            Discover the real potential  of
             <br />
-            in <em>12 months.</em>
+            <em>your Business</em>
           </h2>
           <p>
-            The Kenspire Entrepreneur Initiative: a mentoring programme for
-            Indian founders, with structured sessions, seasoned mentors and a
-            growth guide you&apos;ll actually use.
+            Kenspire&apos;s SME transformation initiative transforms ideas into
+            success stories, ambiguity into clarity and bottlenecks into
+            opportunities of growth.
           </p>
+          <a
+            className="ei-btn"
+            href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20would%20like%20to%20talk%20to%20your%20expert."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Talk to Our Expert →
+          </a>
         </div>
-        <a
-          className="ei-btn"
-          href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20would%20like%20to%20talk%20to%20your%20expert."
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Talk to Our Expert →
-        </a>
+
+        <div className="ei-notes" aria-label="Common founder challenges">
+          <div className="ei-note ei-note-1">
+            <span className="ei-note-pin" aria-hidden="true" />
+            <p className="ei-note-q">
+              Have an idea, but don&apos;t know how to implement it?
+            </p>
+            <p className="ei-note-q">
+              Have a running business, but struggling to scale?
+            </p>
+            <p className="ei-note-a">Kenspire has got you covered.</p>
+          </div>
+        </div>
       </div>
 
       <div className="ei-gr">

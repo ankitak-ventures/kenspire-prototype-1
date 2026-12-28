@@ -367,3 +367,53 @@
     line-height: 1.15;
   }
 }
+
+.tb-scroll-hint {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 115px;
+  text-align: center;
+  color: #c8f55a;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.tb-scroll-text {
+  font-family: var(--font-laila), "Laila", serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #c8f55a;
+}
+
+.tb-scroll-arrow {
+  animation: tb-arrow-bounce 1.8s ease-in-out infinite;
+}
+
+@keyframes tb-arrow-bounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1340px) {
+  .tb-scroll-hint {
+    position: static;
+    transform: none;
+    flex-direction: row;
+    max-width: none;
+    margin-top: 12px;
+    justify-content: center;
+  }
+}

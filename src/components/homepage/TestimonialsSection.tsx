@@ -292,9 +292,7 @@ export default function TestimonialsSection() {
           </h2>
         </div>
         <p>
-          Thirty years of client stories, bound in one volume. Scroll down to
-          open the book and turn the pages.
-        </p>
+          Thirty years of client stories, bound in one volume. </p>
       </div>
 
       <div ref={runRef} className="tb-run">
@@ -353,6 +351,25 @@ export default function TestimonialsSection() {
                 }}
               />
             ))}
+          </div>
+
+          <div className="tb-scroll-hint" aria-hidden="true">
+            <span className="tb-scroll-text">Scroll down to open the book</span>
+            <svg
+              className="tb-scroll-arrow"
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+            >
+              <path
+                d="M12 4v14m0 0l-6-6m6 6l6-6"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </div>
         </div>
       </div>

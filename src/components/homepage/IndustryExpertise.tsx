@@ -86,65 +86,36 @@ export default function IndustryExpertise() {
     setShowSwipeHint(true);
     window.setTimeout(() => {
       setShowSwipeHint(false);
+    }, 3200);
+    window.setTimeout(() => {
       hasShownHintRef.current = false;
-    }, 4500);
+    }, 8000);
   };
 
   return (
-    <section
-      ref={sectionRef}
-      id="industries"
-      className="kd-section"
-      onPointerDown={(e) => {
-        touchStartRef.current = { x: e.clientX, y: e.clientY };
-      }}
-      onPointerMove={(e) => {
-        if (!touchStartRef.current || hasShownHintRef.current) return;
-        if (e.pointerType === "mouse" && e.buttons === 0) return;
-        const dx = Math.abs(e.clientX - touchStartRef.current.x);
-        const dy = Math.abs(e.clientY - touchStartRef.current.y);
-        if (dx > 15 && dx > dy) {
-          triggerSwipeHint();
-        }
-      }}
-      onTouchStart={(e) => {
-        const t = e.touches[0];
-        if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
-      }}
-      onTouchMove={(e) => {
-        if (!touchStartRef.current || hasShownHintRef.current) return;
-        const t = e.touches[0];
-        if (!t) return;
-        const dx = Math.abs(t.clientX - touchStartRef.current.x);
-        const dy = Math.abs(t.clientY - touchStartRef.current.y);
-        if (dx > 15 && dx > dy) {
-          triggerSwipeHint();
-        }
-      }}
-      onTouchEnd={(e) => {
-        if (!touchStartRef.current || hasShownHintRef.current) return;
-        const t = e.changedTouches[0];
-        if (!t) return;
-        const dx = Math.abs(t.clientX - touchStartRef.current.x);
-        const dy = Math.abs(t.clientY - touchStartRef.current.y);
-        if (dx > 15 && dx > dy) {
-          triggerSwipeHint();
-        }
-      }}
-      onWheel={(e) => {
-        if (hasShownHintRef.current) return;
-        if (Math.abs(e.deltaX) > 4 || Math.abs(e.deltaY) > 4) {
-          triggerSwipeHint();
-        }
-      }}
-    >
+    <section ref={sectionRef} id="industries" className="kd-section">
       <div className="kd-pin">
         {showSwipeHint && (
           <div className="kd-swipe-toast" role="status" aria-live="polite">
-            <span className="kd-swipe-dot" aria-hidden="true" />
+            <svg
+              className="kd-swipe-arrow"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 16l-4-4m0 0l4-4m-4 4h18m-4 4l4-4m0 0l-4-4"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
             <span>
-              Just like this, Business is unpredictable, scroll down to continue
-              reading
+              Just like this, Business is unpredictable. Scroll down to continue
+              reading.
             </span>
           </div>
         )}
@@ -160,7 +131,55 @@ export default function IndustryExpertise() {
           </p>
         </div>
 
-        <div className="kd-viewport">
+        <div
+          className="kd-viewport"
+          onPointerDown={(e) => {
+            touchStartRef.current = { x: e.clientX, y: e.clientY };
+          }}
+          onPointerMove={(e) => {
+            if (!touchStartRef.current || hasShownHintRef.current) return;
+            if (e.pointerType === "mouse" && e.buttons === 0) return;
+            const dx = Math.abs(e.clientX - touchStartRef.current.x);
+            const dy = Math.abs(e.clientY - touchStartRef.current.y);
+            if (dx > 18 && dx > dy * 1.2) {
+              triggerSwipeHint();
+            }
+          }}
+          onTouchStart={(e) => {
+            const t = e.touches[0];
+            if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
+          }}
+          onTouchMove={(e) => {
+            if (!touchStartRef.current || hasShownHintRef.current) return;
+            const t = e.touches[0];
+            if (!t) return;
+            const dx = Math.abs(t.clientX - touchStartRef.current.x);
+            const dy = Math.abs(t.clientY - touchStartRef.current.y);
+            if (dx > 18 && dx > dy * 1.2) {
+              triggerSwipeHint();
+            }
+          }}
+          onTouchEnd={(e) => {
+            if (!touchStartRef.current || hasShownHintRef.current) return;
+            const t = e.changedTouches[0];
+            if (!t) return;
+            const dx = Math.abs(t.clientX - touchStartRef.current.x);
+            const dy = Math.abs(t.clientY - touchStartRef.current.y);
+            if (dx > 18 && dx > dy * 1.2) {
+              triggerSwipeHint();
+            }
+          }}
+          onWheel={(e) => {
+            if (hasShownHintRef.current) return;
+            const s = sectionRef.current;
+            if (!s) return;
+            const rect = s.getBoundingClientRect();
+            const isPinned = rect.top <= 100 && rect.bottom >= window.innerHeight;
+            if (isPinned && (Math.abs(e.deltaX) > 8 || Math.abs(e.deltaY) > 8)) {
+              triggerSwipeHint();
+            }
+          }}
+        >
           <div ref={trackRef} className="kd-track">
             {DOMAINS.map((d, i) => (
               <article key={d[0]} className="kd-card">

@@ -19,7 +19,7 @@ interface YearData {
 
 const YEARS: YearData[] = [
   {
-    rev: 1200,
+    rev: 600,
     gm: 18.0,
     eb: 6.0,
     wc: 142,
@@ -31,7 +31,7 @@ const YEARS: YearData[] = [
     note: "Growth has stalled and every decision lands on her desk.",
   },
   {
-    rev: 1550,
+    rev: 1100,
     gm: 19.2,
     eb: 7.2,
     wc: 128,
@@ -43,7 +43,7 @@ const YEARS: YearData[] = [
     note: "Gap analysis done. A 5-year roadmap is on the wall.",
   },
   {
-    rev: 2050,
+    rev: 2000,
     gm: 20.5,
     eb: 8.5,
     wc: 110,
@@ -55,7 +55,7 @@ const YEARS: YearData[] = [
     note: "New structure, SOPs and dashboards go live.",
   },
   {
-    rev: 2700,
+    rev: 3600,
     gm: 21.6,
     eb: 10.1,
     wc: 96,
@@ -67,7 +67,7 @@ const YEARS: YearData[] = [
     note: "Cash discipline kicks in. Managers make the calls.",
   },
   {
-    rev: 3350,
+    rev: 5800,
     gm: 22.4,
     eb: 11.4,
     wc: 84,
@@ -79,12 +79,12 @@ const YEARS: YearData[] = [
     note: "Expansion runs on the system, not on her phone.",
   },
   {
-    rev: 4000,
+    rev: 8500,
     gm: 23.1,
     eb: 12.5,
     wc: 72,
     dep: 10,
-    s1: "₹4,000 Cr!",
+    s1: "₹8,500 Cr!",
     s2: "Built to scale",
     mood: "party",
     moodLabel: "Main character",
@@ -128,11 +128,11 @@ function getYearDisplay(yr: number) {
 }
 
 function MeeraCharacter({
-  mood,
+  yearIndex,
   s1,
   s2,
 }: {
-  mood: Mood;
+  yearIndex: number;
   s1: string;
   s2: string;
 }) {
@@ -142,37 +142,17 @@ function MeeraCharacter({
   const ink = "#06130C";
   const gold = "#E8B93C";
 
-  const armsMap: Record<
-    Mood,
-    [string, string, [number, number], [number, number]]
-  > = {
-    stressed: [
-      "M68 116 Q28 112 84 56",
-      "M172 116 Q212 112 156 56",
-      [84, 56],
-      [156, 56],
-    ],
-    thinking: [
-      "M68 118 Q38 162 96 104",
-      "M172 118 Q202 150 168 180",
-      [96, 102],
-      [168, 180],
-    ],
-    happy: [
-      "M68 118 Q48 160 80 184",
-      "M172 118 Q192 160 160 184",
-      [80, 186],
-      [160, 186],
-    ],
-    party: [
-      "M68 116 Q22 92 40 38",
-      "M172 116 Q218 92 200 38",
-      [40, 36],
-      [200, 36],
-    ],
-  };
+  const armsList: [string, string, [number, number], [number, number]][] = [
+    ["M68 116 Q28 112 84 56", "M172 116 Q212 112 156 56", [84, 56], [156, 56]],
+    ["M68 118 Q38 162 96 104", "M172 118 Q202 150 168 180", [96, 102], [168, 180]],
+    ["M68 118 Q48 160 80 184", "M172 118 Q192 160 160 184", [80, 186], [160, 186]],
+    ["M68 118 Q48 160 80 184", "M172 118 Q192 160 160 184", [80, 186], [160, 186]],
+    ["M68 118 Q48 160 80 184", "M172 118 Q192 160 160 184", [80, 186], [160, 186]],
+    ["M68 116 Q22 92 40 38", "M172 116 Q218 92 200 38", [40, 36], [200, 36]],
+  ];
 
-  const arms = armsMap[mood];
+  const arms = armsList[yearIndex] ?? armsList[0];
+  const mood = YEARS[yearIndex]?.mood ?? "thinking";
   const groupClass =
     mood === "stressed"
       ? "home-ledger-shake"
@@ -280,12 +260,13 @@ function MeeraCharacter({
         <circle cx="98" cy="84" r="6" fill="#E8876B" opacity=".45" />
         <circle cx="142" cy="84" r="6" fill="#E8876B" opacity=".45" />
 
-        {mood === "stressed" && (
+        {/* Year 0: Stressed — worried eyebrows, wide concerned eyes, anxious mouth */}
+        {yearIndex === 0 && (
           <>
             <circle cx="104" cy="66" r="5" fill="#fff" />
             <circle cx="136" cy="66" r="5" fill="#fff" />
-            <circle cx="104" cy="67" r="2" fill={ink} />
-            <circle cx="136" cy="67" r="2" fill={ink} />
+            <circle cx="104" cy="67" r="2.4" fill={ink} />
+            <circle cx="136" cy="67" r="2.4" fill={ink} />
             <path
               d="M93 51 L113 45 M127 45 L147 51"
               stroke={ink}
@@ -302,25 +283,72 @@ function MeeraCharacter({
           </>
         )}
 
-        {mood === "thinking" && (
+        {/* Year 1: Uncertain — raised eyebrows, thoughtful eyes, slightly open hesitant mouth */}
+        {yearIndex === 1 && (
           <>
-            <circle cx="107" cy="63" r="3.4" fill={ink} />
-            <circle cx="139" cy="63" r="3.4" fill={ink} />
+            <circle cx="107" cy="63" r="3.6" fill={ink} />
+            <circle cx="139" cy="63" r="3.6" fill={ink} />
             <path
-              d="M93 50 Q103 43 113 49"
+              d="M93 47 Q103 40 113 46"
               stroke={ink}
               strokeWidth="3.5"
               fill="none"
               strokeLinecap="round"
             />
             <path
-              d="M127 52 L147 52"
+              d="M127 49 Q137 44 147 49"
               stroke={ink}
               strokeWidth="3.5"
+              fill="none"
+              strokeLinecap="round"
+            />
+            <ellipse cx="122" cy="88" rx="6" ry="4" fill={ink} />
+          </>
+        )}
+
+        {/* Year 2: Focused — narrowed attentive eyes, determined eyebrows, serious expression */}
+        {yearIndex === 2 && (
+          <>
+            <path
+              d="M97 64 Q105 61 113 64 M127 64 Q135 61 143 64"
+              stroke={ink}
+              strokeWidth="3.8"
+              fill="none"
+              strokeLinecap="round"
+            />
+            <circle cx="105" cy="64" r="2.6" fill={ink} />
+            <circle cx="135" cy="64" r="2.6" fill={ink} />
+            <path
+              d="M94 52 L114 55 M126 55 L146 52"
+              stroke={ink}
+              strokeWidth="3.6"
               strokeLinecap="round"
             />
             <path
-              d="M112 88 Q122 85 132 89"
+              d="M111 87 L129 87"
+              stroke={ink}
+              strokeWidth="3.4"
+              strokeLinecap="round"
+            />
+          </>
+        )}
+
+        {/* Year 3: Relieved — relaxed eyes, lifted cheeks, clearly visible gentle smile */}
+        {yearIndex === 3 && (
+          <>
+            <circle cx="104" cy="64" r="3.4" fill={ink} />
+            <circle cx="136" cy="64" r="3.4" fill={ink} />
+            <path
+              d="M94 50 Q104 45 114 50 M126 50 Q136 45 146 50"
+              stroke={ink}
+              strokeWidth="3.2"
+              fill="none"
+              strokeLinecap="round"
+            />
+            <circle cx="96" cy="76" r="4.5" fill="rgba(220, 120, 110, 0.35)" />
+            <circle cx="144" cy="76" r="4.5" fill="rgba(220, 120, 110, 0.35)" />
+            <path
+              d="M108 83 Q120 93 132 83"
               stroke={ink}
               strokeWidth="3.5"
               fill="none"
@@ -329,45 +357,56 @@ function MeeraCharacter({
           </>
         )}
 
-        {(mood === "happy" || mood === "party") && (
+        {/* Year 4: Confident — bright open eyes, raised cheeks, wider confident smile */}
+        {yearIndex === 4 && (
+          <>
+            <circle cx="104" cy="63" r="4" fill={ink} />
+            <circle cx="136" cy="63" r="4" fill={ink} />
+            <path
+              d="M94 49 Q104 44 114 49 M126 49 Q136 44 146 49"
+              stroke={ink}
+              strokeWidth="3.4"
+              fill="none"
+              strokeLinecap="round"
+            />
+            <circle cx="95" cy="75" r="5.5" fill="rgba(220, 120, 110, 0.42)" />
+            <circle cx="145" cy="75" r="5.5" fill="rgba(220, 120, 110, 0.42)" />
+            <path
+              d="M104 81 Q120 97 136 81 Z"
+              fill="#FFFFFF"
+              stroke={ink}
+              strokeWidth="3"
+              strokeLinejoin="round"
+            />
+          </>
+        )}
+
+        {/* Year 5: Celebrating — joyful eyes, broad natural smile, happy expression */}
+        {yearIndex === 5 && (
           <>
             <path
-              d="M96 68 Q104 59 112 68 M128 68 Q136 59 144 68"
+              d="M96 67 Q104 56 112 67 M128 67 Q136 56 144 67"
               stroke={ink}
-              strokeWidth="3.5"
+              strokeWidth="3.8"
               fill="none"
               strokeLinecap="round"
             />
             <path
-              d="M94 49 Q104 45 114 49 M126 49 Q136 45 146 49"
+              d="M94 47 Q104 41 114 47 M126 47 Q136 41 146 47"
               stroke={ink}
-              strokeWidth="3.5"
+              strokeWidth="3.4"
               fill="none"
               strokeLinecap="round"
             />
-            {mood === "happy" ? (
-              <path
-                d="M106 82 Q120 96 134 82"
-                stroke={ink}
-                strokeWidth="3.5"
-                fill="none"
-                strokeLinecap="round"
-              />
-            ) : (
-              <>
-                <path
-                  d="M104 80 Q120 108 136 80 Z"
-                  fill="#4a1018"
-                  stroke={ink}
-                  strokeWidth="3"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M110 92 Q120 100 130 92 Q120 88 110 92z"
-                  fill="#ff7a90"
-                />
-              </>
-            )}
+            <circle cx="94" cy="75" r="6" fill="rgba(220, 120, 110, 0.48)" />
+            <circle cx="146" cy="75" r="6" fill="rgba(220, 120, 110, 0.48)" />
+            <path
+              d="M102 80 Q120 100 138 80 Z"
+              fill="#FFFFFF"
+              stroke={ink}
+              strokeWidth="3"
+              strokeLinejoin="round"
+            />
           </>
         )}
 
@@ -551,88 +590,106 @@ function MeeraCharacter({
 }
 
 function YearStoryGraphic({ yearIndex }: { yearIndex: number }) {
-  const accent = "#b8d86b";
-  const muted = "rgba(226, 240, 228, 0.22)";
-  const soft = "rgba(184, 216, 107, 0.16)";
+  const accent = "#c8f55a";
+  const muted = "rgba(226, 240, 228, 0.24)";
+  const soft = "rgba(200, 245, 90, 0.14)";
 
   return (
-    <div className="home-ledger-story-graphic" aria-hidden="true">
+    <div
+      key={yearIndex}
+      className="home-ledger-story-graphic home-ledger-ig-enter"
+      aria-hidden="true"
+    >
       {yearIndex === 0 && (
-        <svg viewBox="0 0 260 150" fill="none">
-          <rect x="8" y="10" width="244" height="130" rx="14" fill="rgba(255,255,255,0.02)" stroke={muted} />
-          {/* Converging bottleneck arrows to MD */}
-          <path d="M36 42H98M36 75H98M36 108H98" stroke={muted} strokeWidth="1.5" strokeDasharray="4 4" />
-          <path d="M224 42H162M224 75H162M224 108H162" stroke={muted} strokeWidth="1.5" strokeDasharray="4 4" />
-          <circle cx="130" cy="75" r="24" fill={soft} stroke={accent} strokeWidth="1.75" />
-          <text x="130" y="79" textAnchor="middle" fill={accent} fontSize="12" fontWeight="700">MD</text>
-          <text x="130" y="124" textAnchor="middle" fill="rgba(226,240,228,0.55)" fontSize="10">47 approvals · 90% dependency</text>
+        <svg viewBox="0 0 260 156" fill="none">
+          <rect x="6" y="6" width="248" height="144" rx="14" fill="rgba(255,255,255,0.025)" stroke={muted} />
+          {/* Scattered pending tasks */}
+          <rect x="20" y="20" width="28" height="10" rx="4" fill="rgba(255,255,255,0.08)" />
+          <rect x="212" y="22" width="28" height="10" rx="4" fill="rgba(255,255,255,0.08)" />
+          <rect x="20" y="88" width="24" height="10" rx="4" fill="rgba(255,255,255,0.08)" />
+          <rect x="216" y="86" width="24" height="10" rx="4" fill="rgba(255,255,255,0.08)" />
+          {/* Converging bottleneck streams */}
+          <path d="M48 25L102 58M44 93L102 68M212 27L158 58M216 91L158 68" stroke={muted} strokeWidth="1.5" strokeDasharray="4 4" className="home-ledger-ig-flow" />
+          <circle cx="130" cy="64" r="24" fill={soft} stroke={accent} strokeWidth="1.5" className="home-ledger-ig-pulse" />
+          <circle cx="130" cy="64" r="18" fill="#0b1f14" stroke={accent} strokeWidth="1.5" />
+          <text x="130" y="68" textAnchor="middle" fill={accent} fontSize="11" fontWeight="700">MD</text>
+          {/* Nearly flat stagnant revenue line */}
+          <path d="M28 122 L76 121 L126 123 L178 120 L232 121" stroke="rgba(226,240,228,0.4)" strokeWidth="2" strokeLinecap="round" />
+          <text x="130" y="140" textAnchor="middle" fill="rgba(226,240,228,0.68)" fontSize="9.5">Flat growth · 47 approvals on her desk</text>
         </svg>
       )}
       {yearIndex === 1 && (
-        <svg viewBox="0 0 260 150" fill="none">
-          <rect x="8" y="10" width="244" height="130" rx="14" fill="rgba(255,255,255,0.02)" stroke={muted} />
-          {/* 5-year roadmap */}
-          <path d="M36 96 C72 96, 86 68, 122 68 C158 68, 172 44, 224 44" stroke={muted} strokeWidth="2" strokeDasharray="5 4" />
-          <path d="M36 96 C54 96, 66 86, 82 78" stroke={accent} strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx="36" cy="96" r="5" fill={muted} />
-          <circle cx="82" cy="78" r="7" fill={accent} />
-          <circle cx="130" cy="68" r="5" fill={muted} />
-          <circle cx="176" cy="52" r="5" fill={muted} />
-          <circle cx="224" cy="44" r="5" fill={muted} />
-          <text x="82" y="114" textAnchor="middle" fill={accent} fontSize="10" fontWeight="600">Y1 Roadmap</text>
-          <text x="204" y="32" textAnchor="middle" fill="rgba(226,240,228,0.5)" fontSize="10">Y5 Goal</text>
+        <svg viewBox="0 0 260 156" fill="none">
+          <rect x="6" y="6" width="248" height="144" rx="14" fill="rgba(255,255,255,0.025)" stroke={muted} />
+          {/* 5-year roadmap path */}
+          <path d="M28 104 C68 104, 82 74, 124 72 C164 70, 180 40, 232 38" stroke={muted} strokeWidth="2" strokeDasharray="5 4" />
+          <path d="M28 104 C56 104, 70 86, 86 78" stroke={accent} strokeWidth="2.8" strokeLinecap="round" className="home-ledger-ig-draw" />
+          <circle cx="28" cy="104" r="4.5" fill={muted} />
+          <circle cx="86" cy="78" r="11" fill={soft} className="home-ledger-ig-pulse" />
+          <circle cx="86" cy="78" r="6" fill={accent} />
+          <circle cx="134" cy="71" r="4.5" fill={muted} />
+          <circle cx="182" cy="50" r="4.5" fill={muted} />
+          <circle cx="232" cy="38" r="4.5" fill={muted} />
+          <text x="86" y="124" textAnchor="middle" fill={accent} fontSize="10" fontWeight="600">Y1 Gap Analysis</text>
+          <text x="206" y="25" textAnchor="middle" fill="rgba(226,240,228,0.6)" fontSize="9.5">5-Year Roadmap</text>
         </svg>
       )}
       {yearIndex === 2 && (
-        <svg viewBox="0 0 260 150" fill="none">
-          <rect x="8" y="10" width="244" height="130" rx="14" fill="rgba(255,255,255,0.02)" stroke={muted} />
-          {/* Org structure & SOPs */}
-          <rect x="104" y="26" width="52" height="22" rx="6" fill={soft} stroke={accent} strokeWidth="1.5" />
-          <text x="130" y="41" textAnchor="middle" fill={accent} fontSize="10" fontWeight="700">SOPs</text>
-          <path d="M130 48V64M64 64H196M64 64V78M130 64V78M196 64V78" stroke={muted} strokeWidth="1.5" />
-          <rect x="38" y="78" width="52" height="22" rx="6" fill="rgba(255,255,255,0.04)" stroke={muted} />
-          <rect x="104" y="78" width="52" height="22" rx="6" fill="rgba(255,255,255,0.04)" stroke={muted} />
-          <rect x="170" y="78" width="52" height="22" rx="6" fill="rgba(255,255,255,0.04)" stroke={muted} />
-          <rect x="52" y="114" width="156" height="6" rx="3" fill={soft} />
-          <rect x="52" y="114" width="94" height="6" rx="3" fill={accent} />
+        <svg viewBox="0 0 260 156" fill="none">
+          <rect x="6" y="6" width="248" height="144" rx="14" fill="rgba(255,255,255,0.025)" stroke={muted} />
+          {/* Org structure + SOPs + Dashboards */}
+          <rect x="96" y="18" width="68" height="22" rx="6" fill={soft} stroke={accent} strokeWidth="1.5" />
+          <text x="130" y="33" textAnchor="middle" fill={accent} fontSize="9.5" fontWeight="700">OPERATING SYS</text>
+          <path d="M130 40V56M58 56H202M58 56V68M130 56V68M202 56V68" stroke={accent} strokeWidth="1.5" strokeOpacity="0.6" />
+          <rect x="32" y="68" width="52" height="24" rx="6" fill="rgba(255,255,255,0.05)" stroke={muted} />
+          <text x="58" y="83" textAnchor="middle" fill="#e2f0e4" fontSize="8.5">SOPs</text>
+          <rect x="104" y="68" width="52" height="24" rx="6" fill="rgba(255,255,255,0.05)" stroke={muted} />
+          <text x="130" y="83" textAnchor="middle" fill="#e2f0e4" fontSize="8.5">Structure</text>
+          <rect x="176" y="68" width="52" height="24" rx="6" fill="rgba(255,255,255,0.05)" stroke={muted} />
+          <text x="202" y="83" textAnchor="middle" fill="#e2f0e4" fontSize="8.5">KPIs</text>
+          <rect x="44" y="110" width="172" height="6" rx="3" fill={soft} />
+          <rect x="44" y="110" width="112" height="6" rx="3" fill={accent} />
+          <text x="130" y="136" textAnchor="middle" fill="rgba(226,240,228,0.7)" fontSize="9.5">Dashboards &amp; SOPs live · 50% MD</text>
         </svg>
       )}
       {yearIndex === 3 && (
-        <svg viewBox="0 0 260 150" fill="none">
-          <rect x="8" y="10" width="244" height="130" rx="14" fill="rgba(255,255,255,0.02)" stroke={muted} />
-          {/* Margin curve & cash discipline */}
-          <path d="M36 106 L82 94 L128 76 L176 56 L222 38" stroke={accent} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M36 106 L82 94 L128 76 L176 56 L222 38 V116 H36 Z" fill={soft} />
-          <circle cx="176" cy="56" r="5" fill={accent} />
-          <circle cx="222" cy="38" r="6" fill={accent} />
-          <text x="130" y="128" textAnchor="middle" fill="rgba(226,240,228,0.6)" fontSize="10">EBITDA 10.1% · 96 WC days</text>
+        <svg viewBox="0 0 260 156" fill="none">
+          <rect x="6" y="6" width="248" height="144" rx="14" fill="rgba(255,255,255,0.025)" stroke={muted} />
+          {/* Steady cash flow + manager delegation */}
+          <path d="M28 106 L80 92 L130 74 L180 54 L230 34" stroke={accent} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" className="home-ledger-ig-draw" />
+          <path d="M28 106 L80 92 L130 74 L180 54 L230 34 V116 H28 Z" fill={soft} />
+          <circle cx="180" cy="54" r="5" fill={accent} />
+          <circle cx="230" cy="34" r="10" fill={soft} className="home-ledger-ig-pulse" />
+          <circle cx="230" cy="34" r="5.5" fill={accent} />
+          <text x="130" y="136" textAnchor="middle" fill="rgba(226,240,228,0.75)" fontSize="9.5">Managers lead · EBITDA 10.1% · 96d WC</text>
         </svg>
       )}
       {yearIndex === 4 && (
-        <svg viewBox="0 0 260 150" fill="none">
-          <rect x="8" y="10" width="244" height="130" rx="14" fill="rgba(255,255,255,0.02)" stroke={muted} />
-          {/* Multi-store expansion network */}
-          <path d="M130 75L64 46M130 75L196 46M130 75L64 104M130 75L196 104" stroke={accent} strokeWidth="1.5" strokeOpacity="0.6" />
-          <circle cx="130" cy="75" r="16" fill={soft} stroke={accent} strokeWidth="1.75" />
-          <text x="130" y="79" textAnchor="middle" fill={accent} fontSize="10" fontWeight="700">SYS</text>
-          <circle cx="64" cy="46" r="9" fill="rgba(255,255,255,0.05)" stroke={accent} strokeWidth="1.25" />
-          <circle cx="196" cy="46" r="9" fill="rgba(255,255,255,0.05)" stroke={accent} strokeWidth="1.25" />
-          <circle cx="64" cy="104" r="9" fill="rgba(255,255,255,0.05)" stroke={accent} strokeWidth="1.25" />
-          <circle cx="196" cy="104" r="9" fill="rgba(255,255,255,0.05)" stroke={accent} strokeWidth="1.25" />
-          <text x="130" y="128" textAnchor="middle" fill="rgba(226,240,228,0.6)" fontSize="10">System-led multi-state stores</text>
+        <svg viewBox="0 0 260 156" fill="none">
+          <rect x="6" y="6" width="248" height="144" rx="14" fill="rgba(255,255,255,0.025)" stroke={muted} />
+          {/* Scalable hub & multi-branch network */}
+          <path d="M130 70L58 40M130 70L202 40M130 70L58 100M130 70L202 100" stroke={accent} strokeWidth="1.6" strokeDasharray="4 3" className="home-ledger-ig-flow" />
+          <circle cx="130" cy="70" r="22" fill={soft} className="home-ledger-ig-pulse" />
+          <circle cx="130" cy="70" r="16" fill="#0b1f14" stroke={accent} strokeWidth="1.75" />
+          <text x="130" y="74" textAnchor="middle" fill={accent} fontSize="10" fontWeight="700">SYS</text>
+          <circle cx="58" cy="40" r="9" fill="rgba(255,255,255,0.06)" stroke={accent} strokeWidth="1.4" />
+          <circle cx="202" cy="40" r="9" fill="rgba(255,255,255,0.06)" stroke={accent} strokeWidth="1.4" />
+          <circle cx="58" cy="100" r="9" fill="rgba(255,255,255,0.06)" stroke={accent} strokeWidth="1.4" />
+          <circle cx="202" cy="100" r="9" fill="rgba(255,255,255,0.06)" stroke={accent} strokeWidth="1.4" />
+          <text x="130" y="136" textAnchor="middle" fill="rgba(226,240,228,0.75)" fontSize="9.5">System-driven expansion · 22% MD</text>
         </svg>
       )}
       {yearIndex === 5 && (
-        <svg viewBox="0 0 260 150" fill="none">
-          <rect x="8" y="10" width="244" height="130" rx="14" fill="rgba(255,255,255,0.02)" stroke={muted} />
-          {/* Institutional scale & next chapter */}
-          <rect x="44" y="88" width="22" height="28" rx="4" fill={muted} />
-          <rect x="76" y="76" width="22" height="40" rx="4" fill={muted} />
-          <rect x="108" y="64" width="22" height="52" rx="4" fill={muted} />
-          <rect x="140" y="50" width="22" height="66" rx="4" fill={soft} stroke={accent} strokeWidth="1" />
-          <rect x="172" y="34" width="26" height="82" rx="5" fill={accent} />
-          <path d="M206 46L222 30M222 30H210M222 30V42" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <text x="130" y="130" textAnchor="middle" fill={accent} fontSize="10" fontWeight="600">₹4,000 Cr · Ready to scale</text>
+        <svg viewBox="0 0 260 156" fill="none">
+          <rect x="6" y="6" width="248" height="144" rx="14" fill="rgba(255,255,255,0.025)" stroke={muted} />
+          {/* Complete ecosystem & upward trajectory */}
+          <rect x="40" y="90" width="22" height="26" rx="4" fill={muted} />
+          <rect x="72" y="78" width="22" height="38" rx="4" fill={muted} />
+          <rect x="104" y="64" width="22" height="52" rx="4" fill={muted} />
+          <rect x="136" y="48" width="22" height="68" rx="4" fill={soft} stroke={accent} strokeWidth="1" />
+          <rect x="168" y="30" width="26" height="86" rx="5" fill={accent} />
+          <path d="M204 46L224 26M224 26H211M224 26V39" stroke={accent} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="130" y="136" textAnchor="middle" fill={accent} fontSize="10" fontWeight="600">₹8,500 Cr · 10% MD dependency</text>
         </svg>
       )}
     </div>
@@ -730,21 +787,21 @@ export default function LedgerSection() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={
-                yr === 3
-                  ? "/images/meera/meera-3-y3.jpg"
-                  : yr === 4
-                    ? "/images/meera/meera-4-y4.jpg"
-                    : yr === 5
-                      ? "/images/meera/meera-5-y5.jpg"
-                      : MEERA_IMAGES[currentYear.mood]
+                yr === 1
+                  ? "/images/meera/meera-1-y1.jpg"
+                  : yr === 2
+                    ? "/images/meera/meera-2-y2.jpg"
+                    : yr === 3
+                      ? "/images/meera/meera-3-y3.jpg"
+                      : yr === 4
+                        ? "/images/meera/meera-4-y4.jpg"
+                        : yr === 5
+                          ? "/images/meera/meera-5-y5.jpg"
+                          : MEERA_IMAGES[currentYear.mood]
               }
               alt="Meera, illustrated"
               className="home-ledger-portrait"
             />
-            <figcaption className="home-ledger-figcaption">
-              <b>{currentYear.moodLabel}</b> · “{currentYear.s1}{" "}
-              {currentYear.s2}”
-            </figcaption>
           </figure>
         </div>
 
@@ -809,7 +866,7 @@ export default function LedgerSection() {
             <div className="home-ledger-body">
               <div className="home-ledger-bars">
                 {YEARS.map((y, i) => {
-                  const pct = Math.round((y.rev / 4000) * 100);
+                  const pct = Math.round((y.rev / 8500) * 100);
                   const active = i === yr;
                   return (
                     <button
@@ -869,8 +926,8 @@ export default function LedgerSection() {
             </div>
 
             <p className="home-ledger-fine">
-              Revenue path modelled on our jewellery retail engagement (₹1,200
-              Cr → ₹4,000 Cr). Other lines are indicative, for illustration
+              Revenue path modelled on our jewellery retail engagement (₹600
+              Cr → ₹8,500 Cr). Other lines are indicative, for illustration
               only.
             </p>
           </div>
