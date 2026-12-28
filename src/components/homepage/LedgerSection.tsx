@@ -181,7 +181,7 @@ function MeeraCharacter({
         : "home-ledger-bobm";
 
   const confettiColors = [
-    "rgb(200, 245, 90)",
+    "rgb(184, 216, 107)",
     "#E2F0E4",
     "#ff7ac6",
     "#ffd23f",
@@ -521,7 +521,7 @@ function MeeraCharacter({
           <path
             className="home-ledger-tw"
             d="M44 70 l3 7 7 3 -7 3 -3 7 -3-7 -7-3 7-3z"
-            fill="rgb(200, 245, 90)"
+            fill="rgb(184, 216, 107)"
           />
           <path
             className="home-ledger-tw"
@@ -547,6 +547,95 @@ function MeeraCharacter({
           />
         ))}
     </svg>
+  );
+}
+
+function YearStoryGraphic({ yearIndex }: { yearIndex: number }) {
+  const accent = "#b8d86b";
+  const muted = "rgba(226, 240, 228, 0.22)";
+  const soft = "rgba(184, 216, 107, 0.16)";
+
+  return (
+    <div className="home-ledger-story-graphic" aria-hidden="true">
+      {yearIndex === 0 && (
+        <svg viewBox="0 0 260 150" fill="none">
+          <rect x="8" y="10" width="244" height="130" rx="14" fill="rgba(255,255,255,0.02)" stroke={muted} />
+          {/* Converging bottleneck arrows to MD */}
+          <path d="M36 42H98M36 75H98M36 108H98" stroke={muted} strokeWidth="1.5" strokeDasharray="4 4" />
+          <path d="M224 42H162M224 75H162M224 108H162" stroke={muted} strokeWidth="1.5" strokeDasharray="4 4" />
+          <circle cx="130" cy="75" r="24" fill={soft} stroke={accent} strokeWidth="1.75" />
+          <text x="130" y="79" textAnchor="middle" fill={accent} fontSize="12" fontWeight="700">MD</text>
+          <text x="130" y="124" textAnchor="middle" fill="rgba(226,240,228,0.55)" fontSize="10">47 approvals · 90% dependency</text>
+        </svg>
+      )}
+      {yearIndex === 1 && (
+        <svg viewBox="0 0 260 150" fill="none">
+          <rect x="8" y="10" width="244" height="130" rx="14" fill="rgba(255,255,255,0.02)" stroke={muted} />
+          {/* 5-year roadmap */}
+          <path d="M36 96 C72 96, 86 68, 122 68 C158 68, 172 44, 224 44" stroke={muted} strokeWidth="2" strokeDasharray="5 4" />
+          <path d="M36 96 C54 96, 66 86, 82 78" stroke={accent} strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="36" cy="96" r="5" fill={muted} />
+          <circle cx="82" cy="78" r="7" fill={accent} />
+          <circle cx="130" cy="68" r="5" fill={muted} />
+          <circle cx="176" cy="52" r="5" fill={muted} />
+          <circle cx="224" cy="44" r="5" fill={muted} />
+          <text x="82" y="114" textAnchor="middle" fill={accent} fontSize="10" fontWeight="600">Y1 Roadmap</text>
+          <text x="204" y="32" textAnchor="middle" fill="rgba(226,240,228,0.5)" fontSize="10">Y5 Goal</text>
+        </svg>
+      )}
+      {yearIndex === 2 && (
+        <svg viewBox="0 0 260 150" fill="none">
+          <rect x="8" y="10" width="244" height="130" rx="14" fill="rgba(255,255,255,0.02)" stroke={muted} />
+          {/* Org structure & SOPs */}
+          <rect x="104" y="26" width="52" height="22" rx="6" fill={soft} stroke={accent} strokeWidth="1.5" />
+          <text x="130" y="41" textAnchor="middle" fill={accent} fontSize="10" fontWeight="700">SOPs</text>
+          <path d="M130 48V64M64 64H196M64 64V78M130 64V78M196 64V78" stroke={muted} strokeWidth="1.5" />
+          <rect x="38" y="78" width="52" height="22" rx="6" fill="rgba(255,255,255,0.04)" stroke={muted} />
+          <rect x="104" y="78" width="52" height="22" rx="6" fill="rgba(255,255,255,0.04)" stroke={muted} />
+          <rect x="170" y="78" width="52" height="22" rx="6" fill="rgba(255,255,255,0.04)" stroke={muted} />
+          <rect x="52" y="114" width="156" height="6" rx="3" fill={soft} />
+          <rect x="52" y="114" width="94" height="6" rx="3" fill={accent} />
+        </svg>
+      )}
+      {yearIndex === 3 && (
+        <svg viewBox="0 0 260 150" fill="none">
+          <rect x="8" y="10" width="244" height="130" rx="14" fill="rgba(255,255,255,0.02)" stroke={muted} />
+          {/* Margin curve & cash discipline */}
+          <path d="M36 106 L82 94 L128 76 L176 56 L222 38" stroke={accent} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M36 106 L82 94 L128 76 L176 56 L222 38 V116 H36 Z" fill={soft} />
+          <circle cx="176" cy="56" r="5" fill={accent} />
+          <circle cx="222" cy="38" r="6" fill={accent} />
+          <text x="130" y="128" textAnchor="middle" fill="rgba(226,240,228,0.6)" fontSize="10">EBITDA 10.1% · 96 WC days</text>
+        </svg>
+      )}
+      {yearIndex === 4 && (
+        <svg viewBox="0 0 260 150" fill="none">
+          <rect x="8" y="10" width="244" height="130" rx="14" fill="rgba(255,255,255,0.02)" stroke={muted} />
+          {/* Multi-store expansion network */}
+          <path d="M130 75L64 46M130 75L196 46M130 75L64 104M130 75L196 104" stroke={accent} strokeWidth="1.5" strokeOpacity="0.6" />
+          <circle cx="130" cy="75" r="16" fill={soft} stroke={accent} strokeWidth="1.75" />
+          <text x="130" y="79" textAnchor="middle" fill={accent} fontSize="10" fontWeight="700">SYS</text>
+          <circle cx="64" cy="46" r="9" fill="rgba(255,255,255,0.05)" stroke={accent} strokeWidth="1.25" />
+          <circle cx="196" cy="46" r="9" fill="rgba(255,255,255,0.05)" stroke={accent} strokeWidth="1.25" />
+          <circle cx="64" cy="104" r="9" fill="rgba(255,255,255,0.05)" stroke={accent} strokeWidth="1.25" />
+          <circle cx="196" cy="104" r="9" fill="rgba(255,255,255,0.05)" stroke={accent} strokeWidth="1.25" />
+          <text x="130" y="128" textAnchor="middle" fill="rgba(226,240,228,0.6)" fontSize="10">System-led multi-state stores</text>
+        </svg>
+      )}
+      {yearIndex === 5 && (
+        <svg viewBox="0 0 260 150" fill="none">
+          <rect x="8" y="10" width="244" height="130" rx="14" fill="rgba(255,255,255,0.02)" stroke={muted} />
+          {/* Institutional scale & next chapter */}
+          <rect x="44" y="88" width="22" height="28" rx="4" fill={muted} />
+          <rect x="76" y="76" width="22" height="40" rx="4" fill={muted} />
+          <rect x="108" y="64" width="22" height="52" rx="4" fill={muted} />
+          <rect x="140" y="50" width="22" height="66" rx="4" fill={soft} stroke={accent} strokeWidth="1" />
+          <rect x="172" y="34" width="26" height="82" rx="5" fill={accent} />
+          <path d="M206 46L222 30M222 30H210M222 30V42" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="130" y="130" textAnchor="middle" fill={accent} fontSize="10" fontWeight="600">₹4,000 Cr · Ready to scale</text>
+        </svg>
+      )}
+    </div>
   );
 }
 
@@ -623,21 +712,32 @@ export default function LedgerSection() {
               Five years on one P&amp;L
             </div>
             <h2>
-              Meet Meera.
-              <br />
-              <span className="home-ledger-it">Watch</span> her P&amp;L.
+              Let us take an example of a second generation entrepreneur who came
+              to us.
             </h2>
             <p className="home-ledger-intro">
-              Meera is the second-generation MD of a family jewellery retailer,
-              a composite of the engagement above. Press play and watch five
-              years of transformation land on her numbers, and on her.
+              Meera came to us with a familiar frustration: &lsquo;I&rsquo;m
+              doing everything, but it&rsquo;s not reflecting in my numbers.
+              Where am I going wrong?&rsquo;
+            </p>
+            <p className="home-ledger-intro" style={{ marginTop: "12px" }}>
+              That was Meera&rsquo;s question. Here&rsquo;s how Kenspire
+              answered it, year on year.
             </p>
           </div>
 
           <figure className="home-ledger-figure">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={MEERA_IMAGES[currentYear.mood]}
+              src={
+                yr === 3
+                  ? "/images/meera/meera-3-y3.jpg"
+                  : yr === 4
+                    ? "/images/meera/meera-4-y4.jpg"
+                    : yr === 5
+                      ? "/images/meera/meera-5-y5.jpg"
+                      : MEERA_IMAGES[currentYear.mood]
+              }
               alt="Meera, illustrated"
               className="home-ledger-portrait"
             />
@@ -677,6 +777,7 @@ export default function LedgerSection() {
             <div className="home-ledger-card-kicker">Meera this year</div>
             <div className="home-ledger-card-mood">{currentYear.moodLabel}</div>
             <p className="home-ledger-card-note">{currentYear.note}</p>
+            <YearStoryGraphic yearIndex={yr} />
           </div>
 
           <div className="home-ledger-paper">

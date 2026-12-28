@@ -69,13 +69,13 @@ export default function EntrepreneurialInitiatives() {
           >
             <polygon
               points="0,300 0,275 150,240 450,185 750,120 1050,45 1200,18 1200,300"
-              fill="rgb(200, 245, 90)"
+              fill="rgb(184, 216, 107)"
               opacity=".09"
             />
             <polyline
               points="0,275 150,240 450,185 750,120 1050,45 1200,18"
               fill="none"
-              stroke="rgb(200, 245, 90)"
+              stroke="rgb(184, 216, 107)"
               strokeWidth="3"
               vectorEffect="non-scaling-stroke"
             />

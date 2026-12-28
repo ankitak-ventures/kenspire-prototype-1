@@ -18,7 +18,7 @@ export default function Header() {
   return (
     <header
       id="top"
-      className="sticky top-0 z-50 border-b border-[#2C3A2C] bg-[#141D14]/90 backdrop-blur-md"
+      className="relative border-b border-[#2C3A2C] bg-[#141D14]/90 backdrop-blur-md"
     >
       <nav
         aria-label="Main"
@@ -45,7 +45,7 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-full px-4 py-2.5 text-[15px] font-semibold uppercase tracking-[0.05em] text-[#F2F5F0] transition-colors duration-150 hover:bg-[#2C3A2C]/70 hover:text-[rgb(200, 245, 90)]"
+              className="rounded-full px-4 py-2.5 text-[15px] font-semibold uppercase tracking-[0.05em] text-[#F2F5F0] transition-colors duration-150 hover:bg-[#2C3A2C]/70 hover:text-[rgb(184, 216, 107)]"
             >
               {item.label}
             </Link>
@@ -56,7 +56,7 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="#contact"
-            className="kenspire-cta-btn hidden rounded-[12px] bg-[rgb(200, 245, 90)] px-5 py-2.5 text-sm font-bold text-[#141D14] sm:inline-flex"
+            className="kenspire-cta-btn hidden rounded-[12px] bg-[rgb(184, 216, 107)] px-5 py-2.5 text-sm font-bold text-[#141D14] sm:inline-flex"
           >
             Request a call back
           </Link>
@@ -66,7 +66,7 @@ export default function Header() {
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="kenspire-cta-btn inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-[#2C3A2C] bg-[#1A241A] text-[#F2F5F0] hover:border-[rgb(200, 245, 90)] lg:hidden"
+            className="kenspire-cta-btn inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-[#2C3A2C] bg-[#1A241A] text-[#F2F5F0] hover:border-[rgb(184, 216, 107)] lg:hidden"
           >
             <span className="sr-only">Toggle menu</span>
             <svg
@@ -104,7 +104,7 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-4 py-3 text-lg font-semibold uppercase tracking-[0.05em] text-[#F2F5F0] transition-colors hover:bg-[#1A241A] hover:text-[rgb(200, 245, 90)]"
+                className="rounded-xl px-4 py-3 text-lg font-semibold uppercase tracking-[0.05em] text-[#F2F5F0] transition-colors hover:bg-[#1A241A] hover:text-[rgb(184, 216, 107)]"
               >
                 {item.label}
               </Link>
@@ -114,7 +114,7 @@ export default function Header() {
             <Link
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="kenspire-cta-btn flex w-full items-center justify-center rounded-[12px] bg-[rgb(200, 245, 90)] px-5 py-3 text-sm font-bold text-[#141D14]"
+              className="kenspire-cta-btn flex w-full items-center justify-center rounded-[12px] bg-[rgb(184, 216, 107)] px-5 py-3 text-sm font-bold text-[#141D14]"
             >
               Request a call back
             </Link>

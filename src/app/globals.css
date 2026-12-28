@@ -7,7 +7,7 @@
   --kenspire-surface: #1a241a;
   --kenspire-border: #2c3a2c;
   --kenspire-muted: #9ba89b;
-  --kenspire-green: rgb(200, 245, 90);
+  --kenspire-green: rgb(184, 216, 107);
   --kenspire-yellow: #d4b44c;
 }
 
@@ -39,11 +39,11 @@ h6 {
   position: relative;
   z-index: 1;
   overflow: hidden;
-  border: 2px solid rgb(200, 245, 90);
+  border: 2px solid rgb(184, 216, 107);
   border-radius: 12px;
   font-family: var(--font-be-vietnam-pro), "Be Vietnam Pro", sans-serif;
   transition: color 0.5s;
-  background: #c8f55a;
+  background: #b8d86b;
 }
 
 .kenspire-cta-btn::before {

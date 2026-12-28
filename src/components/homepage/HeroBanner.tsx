@@ -59,13 +59,29 @@ export default function HeroBanner() {
                   d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"
                 />
               </defs>
-              <text fill="rgb(200, 245, 90)" className="home-hero-badge-text">
+              <text fill="rgb(184, 216, 107)" className="home-hero-badge-text">
                 <textPath href="#home-hero-ring" textLength="496">
                   INSPIRED BY KNOWLEDGE • STRATEGY • GROWTH •
                 </textPath>
               </text>
             </svg>
-            <div className="home-hero-badge-center">↗</div>
+            <div className="home-hero-badge-center" aria-hidden="true">
+              <svg
+                className="home-hero-badge-arrow"
+                viewBox="0 0 48 48"
+                width="48"
+                height="48"
+                fill="none"
+              >
+                <path
+                  d="M14 34L34 14M34 14H18M34 14V30"
+                  stroke="currentColor"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
           </div>
         </div>
       </div>

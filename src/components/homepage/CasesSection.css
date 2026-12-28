@@ -23,7 +23,7 @@
 }
 
 .csf-header small {
-  color: rgb(200, 245, 90);
+  color: rgb(184, 216, 107);
   font-weight: 700;
   font-size: 14px;
   letter-spacing: 0.1em;
@@ -42,7 +42,7 @@
   font-family: var(--font-laila), "Laila", sans-serif;
   font-style: italic;
   font-weight: 400;
-  color: rgb(200, 245, 90);
+  color: rgb(184, 216, 107);
 }
 
 .csf-header p {
@@ -72,8 +72,8 @@
 }
 
 .csf-nav button:hover {
-  border-color: rgb(200, 245, 90);
-  color: rgb(200, 245, 90);
+  border-color: rgb(184, 216, 107);
+  color: rgb(184, 216, 107);
 }
 
 .csf-line {
@@ -85,7 +85,7 @@
 .csf-line i {
   display: block;
   height: 100%;
-  background: rgb(200, 245, 90);
+  background: rgb(184, 216, 107);
   transition: width 0.2s;
 }
 
@@ -159,7 +159,7 @@
 .csf-card:hover .csf-body::before,
 .csf-card:focus-visible .csf-body,
 .csf-card:focus-visible .csf-body::before {
-  border-color: rgb(200, 245, 90);
+  border-color: rgb(184, 216, 107);
 }
 
 .csf-top {
@@ -177,7 +177,7 @@
   font-size: 40px;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgb(200, 245, 90);
+  -webkit-text-stroke: 1.5px rgb(184, 216, 107);
 }
 
 .csf-tag {

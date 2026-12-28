@@ -1,7 +1,7 @@
 "use client";
 
 import "./IndustryExpertise.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const DOMAINS = [
   [
@@ -44,6 +44,9 @@ const DOMAINS = [
 export default function IndustryExpertise() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const [showSwipeHint, setShowSwipeHint] = useState(false);
+  const hasShownHintRef = useRef(false);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     const s = sectionRef.current;
@@ -77,9 +80,74 @@ export default function IndustryExpertise() {
     };
   }, []);
 
+  const triggerSwipeHint = () => {
+    if (hasShownHintRef.current) return;
+    hasShownHintRef.current = true;
+    setShowSwipeHint(true);
+    window.setTimeout(() => {
+      setShowSwipeHint(false);
+      hasShownHintRef.current = false;
+    }, 4500);
+  };
+
   return (
-    <section ref={sectionRef} id="industries" className="kd-section">
+    <section
+      ref={sectionRef}
+      id="industries"
+      className="kd-section"
+      onPointerDown={(e) => {
+        touchStartRef.current = { x: e.clientX, y: e.clientY };
+      }}
+      onPointerMove={(e) => {
+        if (!touchStartRef.current || hasShownHintRef.current) return;
+        if (e.pointerType === "mouse" && e.buttons === 0) return;
+        const dx = Math.abs(e.clientX - touchStartRef.current.x);
+        const dy = Math.abs(e.clientY - touchStartRef.current.y);
+        if (dx > 15 && dx > dy) {
+          triggerSwipeHint();
+        }
+      }}
+      onTouchStart={(e) => {
+        const t = e.touches[0];
+        if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
+      }}
+      onTouchMove={(e) => {
+        if (!touchStartRef.current || hasShownHintRef.current) return;
+        const t = e.touches[0];
+        if (!t) return;
+        const dx = Math.abs(t.clientX - touchStartRef.current.x);
+        const dy = Math.abs(t.clientY - touchStartRef.current.y);
+        if (dx > 15 && dx > dy) {
+          triggerSwipeHint();
+        }
+      }}
+      onTouchEnd={(e) => {
+        if (!touchStartRef.current || hasShownHintRef.current) return;
+        const t = e.changedTouches[0];
+        if (!t) return;
+        const dx = Math.abs(t.clientX - touchStartRef.current.x);
+        const dy = Math.abs(t.clientY - touchStartRef.current.y);
+        if (dx > 15 && dx > dy) {
+          triggerSwipeHint();
+        }
+      }}
+      onWheel={(e) => {
+        if (hasShownHintRef.current) return;
+        if (Math.abs(e.deltaX) > 4 || Math.abs(e.deltaY) > 4) {
+          triggerSwipeHint();
+        }
+      }}
+    >
       <div className="kd-pin">
+        {showSwipeHint && (
+          <div className="kd-swipe-toast" role="status" aria-live="polite">
+            <span className="kd-swipe-dot" aria-hidden="true" />
+            <span>
+              Just like this, Business is unpredictable, scroll down to continue
+              reading
+            </span>
+          </div>
+        )}
         <div className="kd-left">
           <p className="kd-eb">Domain Expertise</p>
           <h2>

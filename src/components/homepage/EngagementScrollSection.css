@@ -1,6 +1,6 @@
 .eo-sec {
-  --g: rgb(200, 245, 90);
-  --lime: rgb(200, 245, 90);
+  --g: rgb(184, 216, 107);
+  --lime: rgb(184, 216, 107);
   --ink: #e3f0e4;
   --line: #2c3a2e;
   --mut: #9db3a2;
@@ -40,7 +40,7 @@
 .eo-sec h2 em {
   font-style: italic;
   color: var(--lime);
-  text-shadow: 0 0 28px rgba(200, 245, 90, 0.35);
+  text-shadow: 0 0 28px rgba(184, 216, 107, 0.35);
 }
 
 .eo-in {

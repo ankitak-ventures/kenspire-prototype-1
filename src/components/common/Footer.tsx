@@ -49,12 +49,12 @@ export default function Footer() {
         {/* Let's Talk Box (from call-back-section.html) */}
         <div className="flex flex-wrap items-center justify-between gap-8 rounded-[32px] border border-[#2C3A2E] bg-[#182419] p-7 sm:p-12 lg:p-[60px]">
           <div>
-            <p className="m-0 text-[clamp(13px,1.4vw,17px)] font-bold tracking-[0.09em] text-[rgb(200,245,90)]">
+            <p className="m-0 text-[clamp(13px,1.4vw,17px)] font-bold tracking-[0.09em] text-[rgb(184, 216, 107)]">
               Request a call back
             </p>
             <h2 className="mt-3 font-heading text-[clamp(36px,5.5vw,68px)] font-normal leading-[1.15] text-[#E3F0E4]">
               Let&apos;s{" "}
-              <em className="italic text-[rgb(200,245,90)] drop-shadow-[0_0_28px_rgba(200,245,90,0.35)]">
+              <em className="italic text-[rgb(184, 216, 107)] drop-shadow-[0_0_28px_rgba(184, 216, 107,0.35)]">
                 talk
               </em>
               .
@@ -69,7 +69,7 @@ export default function Footer() {
             href="https://wa.me/91XXXXXXXXXX?text=Hi%20Kenspire%2C%20I%20would%20like%20to%20request%20a%20call%20back."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[56px] w-full items-center justify-center gap-3 rounded-full bg-[rgb(200,245,90)] px-[30px] text-base font-bold text-[#14532D] no-underline transition-colors duration-250 hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white sm:w-auto"
+            className="kenspire-cta-btn inline-flex w-full items-center justify-center gap-3 rounded-[12px] bg-[rgb(184,216,107)] px-6 py-3.5 text-sm font-bold text-[#141D14] no-underline sm:w-auto"
           >
             Chat on WhatsApp
             <svg
@@ -91,7 +91,7 @@ export default function Footer() {
         <div className="mt-14 grid grid-cols-1 gap-8 border-t border-[#2C3A2C] pt-10 sm:grid-cols-2 lg:grid-cols-4">
           {OFFICES.map((office) => (
             <div key={office.city}>
-              <div className="font-heading text-xs font-bold uppercase tracking-[0.08em] text-[rgb(200,245,90)]">
+              <div className="font-heading text-xs font-bold uppercase tracking-[0.08em] text-[rgb(184, 216, 107)]">
                 {office.city}
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-[#fff]">
@@ -128,14 +128,14 @@ export default function Footer() {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-[rgb(200,245,90)]"
+              className="transition-colors hover:text-[rgb(184, 216, 107)]"
             >
               {link.label}
             </a>
           ))}
           <Link
             href="#top"
-            className="transition-colors hover:text-[rgb(200,245,90)]"
+            className="transition-colors hover:text-[rgb(184, 216, 107)]"
           >
             Back to top ↑
           </Link>
