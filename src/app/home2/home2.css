@@ -239,3 +239,15 @@ p.ei-note-q {
 .home-ledger-yb {
   color: black !important;
 }
+
+.clm-item {
+  background: #fff;
+  border-radius: 8px;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  width: 180px !important;
+  height: 90px !important;
+  padding: 0px 18px !important;
+  display: flex;
+}
