@@ -104,6 +104,7 @@ const fmt = (n: number) => n.toLocaleString("en-IN");
 function getYearDisplay(yr: number) {
   const y = YEARS[yr];
   const y0 = YEARS[0];
+
   const sg = (n: number, s: string) =>
     yr === 0 ? "—" : `${n > 0 ? "+" : ""}${n}${s}`;
 
@@ -153,6 +154,7 @@ function MeeraCharacter({
 
   const arms = armsList[yearIndex] ?? armsList[0];
   const mood = YEARS[yearIndex]?.mood ?? "thinking";
+
   const groupClass =
     mood === "stressed"
       ? "home-ledger-shake"
@@ -167,14 +169,17 @@ function MeeraCharacter({
     "#ffd23f",
     "#7fd7ff",
   ];
+
   const confettiXs = [20, 52, 86, 120, 154, 188, 214, 70, 170];
 
   return (
     <svg viewBox="0 0 240 272" role="img" aria-label={`Meera, ${mood}`}>
       <ellipse cx="120" cy="262" rx="62" ry="8" fill="#000" opacity=".22" />
+
       <g className={groupClass}>
         <rect x="88" y="198" width="26" height="54" rx="6" fill={ink} />
         <rect x="126" y="198" width="26" height="54" rx="6" fill={ink} />
+
         <ellipse
           cx="100"
           cy="255"
@@ -184,6 +189,7 @@ function MeeraCharacter({
           stroke={ink}
           strokeWidth="3"
         />
+
         <ellipse
           cx="140"
           cy="255"
@@ -193,6 +199,7 @@ function MeeraCharacter({
           stroke={ink}
           strokeWidth="3"
         />
+
         <path
           d="M64 130 Q64 106 92 104 L148 104 Q176 106 176 130 L176 206 L64 206 Z"
           fill={blaz}
@@ -200,6 +207,7 @@ function MeeraCharacter({
           strokeWidth="3"
           strokeLinejoin="round"
         />
+
         <path
           d="M104 104 L120 146 L136 104 Z"
           fill="#1E7A4F"
@@ -207,6 +215,7 @@ function MeeraCharacter({
           strokeWidth="3"
           strokeLinejoin="round"
         />
+
         <path
           d="M101 112 Q120 138 139 112"
           stroke={gold}
@@ -215,6 +224,7 @@ function MeeraCharacter({
           strokeLinecap="round"
           fill="none"
         />
+
         <circle
           cx="120"
           cy="128"
@@ -223,11 +233,14 @@ function MeeraCharacter({
           stroke={ink}
           strokeWidth="2"
         />
+
         <rect x="108" y="92" width="24" height="16" fill={skin} />
+
         <path
           d="M80 70 Q74 22 120 20 Q166 22 160 70 L164 108 Q152 118 144 100 L96 100 Q88 118 76 108 Z"
           fill={hair}
         />
+
         <ellipse
           cx="120"
           cy="66"
@@ -237,10 +250,12 @@ function MeeraCharacter({
           stroke={ink}
           strokeWidth="3"
         />
+
         <path
           d="M84 62 Q88 30 120 30 Q152 30 156 62 Q140 44 120 48 Q100 44 84 62 Z"
           fill={hair}
         />
+
         <circle
           cx="86"
           cy="82"
@@ -249,6 +264,7 @@ function MeeraCharacter({
           stroke={ink}
           strokeWidth="1.5"
         />
+
         <circle
           cx="154"
           cy="82"
@@ -257,6 +273,7 @@ function MeeraCharacter({
           stroke={ink}
           strokeWidth="1.5"
         />
+
         <circle cx="98" cy="84" r="6" fill="#E8876B" opacity=".45" />
         <circle cx="142" cy="84" r="6" fill="#E8876B" opacity=".45" />
 
@@ -419,6 +436,7 @@ function MeeraCharacter({
           stroke={ink}
           strokeWidth="3"
         />
+
         <circle
           cx="136"
           cy="66"
@@ -428,6 +446,7 @@ function MeeraCharacter({
           stroke={ink}
           strokeWidth="3"
         />
+
         <path
           d="M116.5 64 Q120 61 123.5 64"
           stroke={ink}
@@ -446,6 +465,7 @@ function MeeraCharacter({
             stroke={ink}
             strokeWidth="3"
           />
+
           <text
             x="120"
             y="169"
@@ -457,6 +477,7 @@ function MeeraCharacter({
           >
             {s1}
           </text>
+
           <text
             x="120"
             y="187"
@@ -477,6 +498,7 @@ function MeeraCharacter({
           strokeLinecap="round"
           fill="none"
         />
+
         <path
           d={arms[1]}
           stroke={ink}
@@ -484,6 +506,7 @@ function MeeraCharacter({
           strokeLinecap="round"
           fill="none"
         />
+
         <path
           d={arms[0]}
           stroke={blaz}
@@ -491,6 +514,7 @@ function MeeraCharacter({
           strokeLinecap="round"
           fill="none"
         />
+
         <path
           d={arms[1]}
           stroke={blaz}
@@ -498,6 +522,7 @@ function MeeraCharacter({
           strokeLinecap="round"
           fill="none"
         />
+
         <circle
           cx={arms[2][0]}
           cy={arms[2][1]}
@@ -506,6 +531,7 @@ function MeeraCharacter({
           stroke={ink}
           strokeWidth="3"
         />
+
         <circle
           cx={arms[3][0]}
           cy={arms[3][1]}
@@ -631,6 +657,7 @@ function YearStoryGraphic({ yearIndex }: { yearIndex: number }) {
           stroke="#4B6656"
           strokeDasharray="4 5"
         />
+
         {RING_NODES.slice(0, connectedCount).map(([nx, ny], idx) => (
           <line
             key={`line-${idx}`}
@@ -642,6 +669,7 @@ function YearStoryGraphic({ yearIndex }: { yearIndex: number }) {
             strokeWidth="2"
           />
         ))}
+
         <g fill="#C8F55A" stroke="#C8F55A" strokeWidth="2">
           {RING_NODES.map(([nx, ny], idx) => (
             <circle
@@ -654,6 +682,7 @@ function YearStoryGraphic({ yearIndex }: { yearIndex: number }) {
           ))}
           <circle cx="195" cy="132" r="42" />
         </g>
+
         <text
           x="195"
           y="137"
@@ -664,6 +693,7 @@ function YearStoryGraphic({ yearIndex }: { yearIndex: number }) {
         >
           Meera
         </text>
+
         <text
           x="195"
           y="278"
@@ -698,16 +728,20 @@ export default function LedgerSection() {
       stop();
       return;
     }
+
     setYr(0);
     setPlaying(true);
     let current = 0;
+
     timerRef.current = setInterval(() => {
       current += 1;
+
       if (current >= 5) {
         setYr(5);
         stop();
         return;
       }
+
       setYr(current);
     }, 1300);
   }, [stop]);
@@ -716,10 +750,12 @@ export default function LedgerSection() {
     const reduce =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     if (reduce) {
       const raf = requestAnimationFrame(() => setYr(5));
       return () => cancelAnimationFrame(raf);
     }
+
     const el = ctlRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
 
@@ -732,6 +768,7 @@ export default function LedgerSection() {
       },
       { threshold: 0.9 }
     );
+
     io.observe(el);
 
     return () => {
@@ -751,15 +788,18 @@ export default function LedgerSection() {
             <div className="home-ledger-eyebrow">
               Five years on one P&amp;L
             </div>
+
             <h2>
               Let us take an example of a second generation entrepreneur who came
               to us.
             </h2>
+
             <p className="home-ledger-intro">
               Meera came to us with a familiar frustration: &lsquo;I&rsquo;m
               doing everything, but it&rsquo;s not reflecting in my numbers.
               Where am I going wrong?&rsquo;
             </p>
+
             <p className="home-ledger-intro" style={{ marginTop: "12px" }}>
               That was Meera&rsquo;s question. Here&rsquo;s how Kenspire
               answered it, year on year.
@@ -769,6 +809,7 @@ export default function LedgerSection() {
           <figure className="home-ledger-figure">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
+              key={yr}
               src={
                 yr === 1
                   ? "/images/meera/meera-1-y1.jpg"
@@ -783,7 +824,7 @@ export default function LedgerSection() {
                           : MEERA_IMAGES[currentYear.mood]
               }
               alt="Meera, illustrated"
-              className="home-ledger-portrait"
+              className="home-ledger-portrait home-ledger-ig-enter"
             />
           </figure>
         </div>
@@ -792,6 +833,7 @@ export default function LedgerSection() {
           <button type="button" className="home-ledger-play" onClick={play}>
             {playing ? "Pause" : "Play five years"}
           </button>
+
           {YEARS.map((_, i) => (
             <button
               key={i}
@@ -814,9 +856,11 @@ export default function LedgerSection() {
               <span>Meera · MD</span>
               <span>{pl.label}</span>
             </div>
+
             <div className="home-ledger-card-kicker">Meera this year</div>
             <div className="home-ledger-card-mood">{currentYear.moodLabel}</div>
             <p className="home-ledger-card-note">{currentYear.note}</p>
+
             <YearStoryGraphic yearIndex={yr} />
           </div>
 
@@ -834,11 +878,13 @@ export default function LedgerSection() {
                   {pl.revD}
                 </div>
               </div>
+
               <div className="home-ledger-kpi home-ledger-kpi-light">
                 <div className="home-ledger-kpi-label">EBITDA margin</div>
                 <div className="home-ledger-kpi-val">{pl.eb}</div>
                 <div className="home-ledger-kpi-delta">{pl.ebD}</div>
               </div>
+
               <div className="home-ledger-kpi home-ledger-kpi-light">
                 <div className="home-ledger-kpi-label">Working capital</div>
                 <div className="home-ledger-kpi-val">{pl.wc}</div>
@@ -851,6 +897,7 @@ export default function LedgerSection() {
                 {YEARS.map((y, i) => {
                   const pct = Math.min(100, Math.round((y.rev / 8500) * 100) + 7);
                   const active = i === yr;
+
                   return (
                     <button
                       key={i}
@@ -878,27 +925,32 @@ export default function LedgerSection() {
                     <th scope="col">vs Yr 0</th>
                   </tr>
                 </thead>
+
                 <tbody>
                   <tr>
                     <th scope="row">Revenue</th>
                     <td>{pl.rev}</td>
                     <td className="home-ledger-delta-cell">{pl.revDT}</td>
                   </tr>
+
                   <tr>
                     <th scope="row">Gross margin</th>
                     <td>{pl.gm}</td>
                     <td className="home-ledger-delta-cell">{pl.gmD}</td>
                   </tr>
+
                   <tr>
                     <th scope="row">EBITDA margin</th>
                     <td>{pl.eb}</td>
                     <td className="home-ledger-delta-cell">{pl.ebD}</td>
                   </tr>
+
                   <tr>
                     <th scope="row">Working capital days</th>
                     <td>{pl.wc}</td>
                     <td className="home-ledger-delta-cell">{pl.wcD}</td>
                   </tr>
+
                   <tr>
                     <th scope="row">Decisions needing the MD</th>
                     <td>{pl.dep}</td>
