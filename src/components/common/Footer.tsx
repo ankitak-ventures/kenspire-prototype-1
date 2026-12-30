@@ -119,9 +119,9 @@ export default function Footer() {
             <Image
               src="/images/kenspire-logo.png"
               alt="Kenspire, Inspired by Knowledge"
-              width={116}
-              height={30}
-              className="h-[30px] w-auto object-contain"
+              width={160}
+              height={42}
+              className="h-[42px] w-auto object-contain"
             />
           </Link>
           <span>© 2026 Kenspire Advisors</span>

@@ -251,3 +251,341 @@ p.ei-note-q {
   padding: 0px 18px !important;
   display: flex;
 }
+
+/* Redesigned Team (.ks-team) & Engagement (.eo-in) on /home2 */
+.home2-page .ks-team {
+  background: #ffffff !important;
+  color: #111111 !important;
+}
+
+.home2-page .ks-team h2 {
+  color: #111111 !important;
+}
+
+.home2-page .ks-intro,
+.home2-page .eo-in {
+  color: #333333 !important;
+}
+
+.home2-page .ks-card h4,
+.home2-page .ks-card p,
+.home2-page .ks-card a {
+  color: #ffffff !important;
+}
+
+/* Redesigned Team (.ks-team) & Engagement (.eo-in) on /home2 */
+.home2-page .ks-team {
+  background: #ffffff !important;
+  color: #111111 !important;
+}
+
+.home2-page .ks-team h2 {
+  color: #111111 !important;
+}
+
+.home2-page .ks-intro,
+.home2-page .eo-in {
+  color: #333333 !important;
+}
+
+.home2-page .ks-card h4,
+.home2-page .ks-card p,
+.home2-page .ks-card a {
+  color: #ffffff !important;
+}
+
+/* Home2-only: Replace #b8d86b / lime accent with #228B22 */
+header.home2-header .kenspire-cta-btn,
+footer.home2-footer .kenspire-cta-btn,
+.home2-page .home-hero-cta,
+.home2-page .ei-btn {
+  background: #228B22 !important;
+  border-color: #228B22 !important;
+  color: #ffffff !important;
+}
+
+.home2-page .home-hero-badge-center,
+.home2-page .ks-tag,
+.home2-page .ei-note-pin,
+.home2-page .csf-line i {
+  background: #228B22 !important;
+}
+
+.home2-page .home-hero-badge-center {
+  color: #ffffff !important;
+}
+
+.home2-page .ks-tag {
+  color: #ffffff !important;
+}
+
+.home2-page .home-hero-badge-text {
+  fill: #228B22 !important;
+}
+
+.home2-page .home-counters-accent,
+.home2-page .home-believe-eyebrow,
+.home2-page .home-believe-highlight,
+.home2-page .kx-eyebrow,
+.home2-page .kd-eb,
+.home2-page .kd-section h2 em,
+.home2-page .kd-scroll-cue,
+.home2-page .kd-swipe-accent,
+.home2-page .home-ledger-eyebrow,
+.home2-page .home-ledger-it,
+.home2-page .home-ledger-card-mood,
+.home2-page .csf-header small,
+.home2-page .csf-header h2 em,
+.home2-page .tb-eyebrow,
+.home2-page .tb-head h2 span,
+.home2-page .tb-scroll-text,
+.home2-page .tb-scroll-arrow,
+.home2-page .ks-eyebrow,
+.home2-page .ks-team h3,
+.home2-page .ei-top small,
+.home2-page .ei-top h2 em,
+.home2-page .eo-eb,
+.home2-page .eo-sec h2 em,
+.home2-page .eo-star,
+footer.home2-footer em {
+  color: #228B22 !important;
+}
+
+.home2-page .csf-num {
+  -webkit-text-stroke: 1.5px #b8d86b !important;
+}
+
+.home2-page .tb-quote-photo {
+  border-color: #228B22 !important;
+}
+
+.home2-page .tb-quote-readmore {
+  text-decoration-color: #228B22 !important;
+}
+
+.home2-page .kd-swipe-toast {
+  border-color: rgba(34, 139, 34, 0.45) !important;
+  border-left-color: #228B22 !important;
+}
+
+/* Home2-only: Replace #b8d86b / lime accent with #228B22 */
+header.home2-header .kenspire-cta-btn,
+footer.home2-footer .kenspire-cta-btn,
+.home2-page .home-hero-cta,
+.home2-page .ei-btn {
+  background: #228B22 !important;
+  border-color: #228B22 !important;
+  color: #ffffff !important;
+}
+
+.home2-page .home-hero-badge-center,
+.home2-page .ks-tag,
+.home2-page .ei-note-pin,
+.home2-page .csf-line i {
+  background: #228B22 !important;
+}
+
+.home2-page .home-hero-badge-center {
+  color: #ffffff !important;
+}
+
+.home2-page .ks-tag {
+  color: #ffffff !important;
+}
+
+.home2-page .home-hero-badge-text {
+  fill: #228B22 !important;
+}
+
+.home2-page .home-counters-accent,
+.home2-page .home-believe-eyebrow,
+.home2-page .home-believe-highlight,
+.home2-page .kx-eyebrow,
+.home2-page .kd-eb,
+.home2-page .kd-section h2 em,
+.home2-page .kd-scroll-cue,
+.home2-page .kd-swipe-accent,
+.home2-page .home-ledger-eyebrow,
+.home2-page .home-ledger-it,
+.home2-page .home-ledger-card-mood,
+.home2-page .csf-header small,
+.home2-page .csf-header h2 em,
+.home2-page .tb-eyebrow,
+.home2-page .tb-head h2 span,
+.home2-page .tb-scroll-text,
+.home2-page .tb-scroll-arrow,
+.home2-page .ks-eyebrow,
+.home2-page .ks-team h3,
+.home2-page .ei-top small,
+.home2-page .ei-top h2 em,
+.home2-page .eo-eb,
+.home2-page .eo-sec h2 em,
+.home2-page .eo-star,
+footer.home2-footer em {
+  color: #228B22 !important;
+}
+
+.home2-page .csf-num {
+  -webkit-text-stroke: 1.5px #b8d86b !important;
+}
+
+.home2-page .tb-quote-photo {
+  border-color: #228B22 !important;
+}
+
+.home2-page .tb-quote-readmore {
+  text-decoration-color: #228B22 !important;
+}
+
+.home2-page .kd-swipe-toast {
+  border-color: rgba(34, 139, 34, 0.45) !important;
+  border-left-color: #228B22 !important;
+}
+
+.home2-page .home-hero-subtitle,
+.home2-page .home-hero-inspired,
+.home2-page .home-hero-word-list,
+.home2-page .home-hero-word-list span {
+  color: #228B22 !important;
+}
+
+.home-hero-est {
+  color: #228B22 !important;
+}
+
+.kx-header-left h2 em {
+  color: #228B22 !important;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.kx-pull {
+  color: #228B22;
+  margin-top: 14px;
+  font-size: 20px;
+  display: inline-block;
+  transform: rotate(-3deg);
+}
+
+.kd-p {
+  border-left: 4px solid #228B22 !important;
+  max-width: 480px;
+  margin: 30px 0 0;
+  padding-left: 20px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.tb-quote-mark {
+  font-family: var(--font-laila), "Laila", sans-serif;
+  color: #228B22 !important;
+
+}
+
+.ei-ax {
+  color: black !important;
+  font-size: 12px;
+  position: absolute;
+  top: 8px;
+  left: 0;
+}
+
+.ei-col p {
+  color: black !important;
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 500 !important;
+}
+
+.ei-sme a {
+  color: #228B22 !important;
+  margin-right: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.eo-o {
+  color: #0000;
+  -webkit-text-stroke: 0px #000 !important;
+}
+
+.eo-collage-wrap {
+  background: #0d2015;
+  border: 0px solid #c8f55a40 !important;
+  border-radius: 0px !important;
+  overflow: hidden;
+}
+
+/* Home2-only mobile & tablet responsiveness (320px - 768px) */
+.home2-page {
+  overflow-x: clip;
+}
+
+@media (max-width: 768px) {
+  .home2-page .home-hero-subtitle {
+    font-size: clamp(26px, 7vw, 38px) !important;
+    line-height: 1.15 !important;
+  }
+
+  .home2-page .home-hero-built,
+  .home2-page .home-hero-word-list span {
+    font-size: clamp(24px, 7vw, 38px) !important;
+  }
+
+  .home2-page .kd-swipe-toast {
+    white-space: normal;
+    text-align: left;
+  }
+
+  .home2-page .eo-collage-full {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 430px) {
+  .home2-page .ks-members .ks-card {
+    width: 100%;
+  }
+
+  footer.home2-footer .rounded-\[32px\] {
+    padding: 24px 18px;
+  }
+}
+
+/* Home2-only mobile & tablet responsiveness (320px - 768px) */
+.home2-page {
+  overflow-x: clip;
+}
+
+@media (max-width: 768px) {
+  .home2-page .home-hero-subtitle {
+    font-size: clamp(26px, 7vw, 38px) !important;
+    line-height: 1.15 !important;
+  }
+
+  .home2-page .home-hero-built,
+  .home2-page .home-hero-word-list span {
+    font-size: clamp(24px, 7vw, 38px) !important;
+  }
+
+  .home2-page .kd-swipe-toast {
+    white-space: normal;
+    text-align: left;
+  }
+
+  .home2-page .eo-collage-full {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 430px) {
+  .home2-page .ks-members .ks-card {
+    width: 100%;
+  }
+
+  footer.home2-footer .rounded-\[32px\] {
+    padding: 24px 18px;
+  }
+}

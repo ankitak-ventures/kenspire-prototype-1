@@ -5,7 +5,7 @@ const COUNTERS = [
     label: "transforming entrepreneurs & leadership",
   },
   {
-    value: "₹20K",
+    value: "₹\u200920K",
     accent: "Cr",
     label: "of business under advice",
   },
