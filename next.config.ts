@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
 
   allowedDevOrigins: [
-    "springer-graphics-creature-river.trycloudflare.com",
+    "sectors-refugees-feb-more.trycloudflare.com",
   ],
 
   turbopack: {

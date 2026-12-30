@@ -1,16 +1,5 @@
 import "./EngagementScrollSection.css";
 
-const STATS = [
-  ["25–29", "years of experience", "That’s who mentors you, one-on-one."],
-  [
-    "Day 01",
-    "on live projects",
-    "Strategy, management, finance and technology work.",
-  ],
-  ["∞", "learning", "Continuous programmes and professional certifications."],
-  ["3+", "sectors", "Retail, logistics and manufacturing exposure."],
-];
-
 const VALUES = [
   "Creativity & Entrepreneurship",
   "Self-Governance",
@@ -48,14 +37,14 @@ export default function EngagementScrollSection() {
         </div>
       </div>
 
-      <div className="eo-gs">
-        {STATS.map((s) => (
-          <div key={s[0]}>
-            <div className="eo-num">{s[0]}</div>
-            <b>{s[1]}</b>
-            <p>{s[2]}</p>
-          </div>
-        ))}
+      <div className="eo-collage-wrap eo-collage-full">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/Collage.png"
+          alt="Kenspire employee engagement initiatives collage"
+          className="eo-collage-img"
+          loading="lazy"
+        />
       </div>
     </section>
   );

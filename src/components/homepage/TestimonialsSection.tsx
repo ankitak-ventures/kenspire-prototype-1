@@ -12,7 +12,7 @@ type BookPage =
     no: string;
     ind: string;
     q: string;
-    ini: string;
+    img: string;
     who: string;
     role: string;
   }
@@ -24,56 +24,56 @@ const PAGES: BookPage[] = [
   {
     kind: "quote",
     no: "01",
-    ind: "Jewellery retail",
-    q: "They sat with our store managers before they touched a spreadsheet. Today the business runs on process, not on my phone calls.",
-    ini: "JR",
-    who: "[Client name]",
-    role: "Managing Director, Jewellery Retail",
+    ind: "Auto Components",
+    q: "“Our old sales numbers eventually became our profit numbers over time”",
+    img: "/images/testimonials/image1.jpg",
+    who: "Mr. Rajesh Raman",
+    role: "JMD - Besmak Components Private Limited",
   },
   {
     kind: "quote",
     no: "02",
-    ind: "Auto components",
-    q: "The 2030 plan finally connects our CAPEX to the products we should be making. The board gets it on one page.",
-    ini: "AC",
-    who: "[Client name]",
-    role: "Founder, Auto Components",
+    ind: "Jewellery Retail",
+    q: "“Kenspire a safe space where we can openly discuss any of our pain points” & “Kenspire has transformed me personally”",
+    img: "/images/testimonials/image2.jpg",
+    who: "Mr. N.B. Arun",
+    role: "Vice President - Thangamayil Jewellers Limited",
   },
   {
     kind: "quote",
     no: "03",
-    ind: "HR technology",
-    q: "Kenspire stayed through implementation. That is the difference between a nice report and a different company.",
-    ini: "HT",
-    who: "[Client name]",
-    role: "CEO, HR Technology",
+    ind: "Jewellery Retail",
+    q: "“From where we started to 10X growth”",
+    img: "/images/testimonials/image3.jpg",
+    who: "Mr. R. Gokul",
+    role: "Vice President - Thangamayil Jewellers Limited",
   },
   {
     kind: "quote",
     no: "04",
-    ind: "FMCG & food",
-    q: "Process over heroics. Our managers make the calls now, and they make good ones.",
-    ini: "FF",
-    who: "[Client name]",
-    role: "Director, FMCG",
+    ind: "Shipping & Logistics",
+    q: "“5x growth in three years with a strong process-driven approach”",
+    img: "/images/testimonials/image4.jpg",
+    who: "Mr. Biju",
+    role: "CEO - Navio Shipping Private Limited",
   },
   {
     kind: "quote",
     no: "05",
-    ind: "Logistics",
-    q: "Three businesses, one five-year plan that everyone actually believes in.",
-    ini: "LS",
-    who: "[Client name]",
-    role: "Group CEO, Shipping & Logistics",
+    ind: "Shipping & Logistics",
+    q: "“Mr. Krishnan gave us a five-year goal. It was achieved in three years”",
+    img: "/images/testimonials/image5.png",
+    who: "Mr. Sudheer",
+    role: "Group Chairman - Navio Shipping Private Limited",
   },
   {
     kind: "quote",
     no: "06",
-    ind: "Consumer durables",
-    q: "Our board reads one dashboard now, not seventeen spreadsheets.",
-    ini: "CD",
-    who: "[Client name]",
-    role: "CFO, Consumer Durables",
+    ind: "Shipping & Logistics",
+    q: "“Over nearly seven years, our relationship has grown from professional advisory support into a trusted strategic partnership”",
+    img: "/images/testimonials/image6.png",
+    who: "Mr. Sunil Balan",
+    role: "Director and Group CFO - Navio Shipping LLC",
   },
   { kind: "back" },
 ];
@@ -123,9 +123,6 @@ function renderPageContent(p: BookPage, index: number) {
             These are the founders and leaders who sat across the table from us,
             in their own words. Turn the page.
           </p>
-          <div className="tb-intro-tag">
-            Placeholder quotes · replace with real client words
-          </div>
         </div>
       )}
 
@@ -139,12 +136,14 @@ function renderPageContent(p: BookPage, index: number) {
             “
           </div>
           <blockquote>{p.q}</blockquote>
-          <div className="tb-quote-who">
-            <span className="tb-quote-av">{p.ini}</span>
-            <span>
-              <span className="tb-quote-name">{p.who}</span>
-              <span className="tb-quote-role">{p.role}</span>
-            </span>
+          <div className="tb-quote-who tb-quote-who-stacked">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={p.img} alt={p.who} className="tb-quote-photo" />
+            <span className="tb-quote-name">{p.who}</span>
+            <span className="tb-quote-role">{p.role}</span>
+            <Link href="#contact" className="tb-quote-readmore">
+              Read more →
+            </Link>
           </div>
         </div>
       )}
@@ -353,7 +352,10 @@ export default function TestimonialsSection() {
             ))}
           </div>
 
-          <div className="tb-scroll-hint" aria-hidden="true">
+          <div
+            className={`tb-scroll-hint ${u > 0.12 ? "is-hidden" : ""}`}
+            aria-hidden="true"
+          >
             <span className="tb-scroll-text">Scroll down to open the book</span>
             <svg
               className="tb-scroll-arrow"

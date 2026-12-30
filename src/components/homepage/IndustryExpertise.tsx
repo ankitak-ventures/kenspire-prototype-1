@@ -45,7 +45,6 @@ export default function IndustryExpertise() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [showSwipeHint, setShowSwipeHint] = useState(false);
-  const hasShownHintRef = useRef(false);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
@@ -56,8 +55,11 @@ export default function IndustryExpertise() {
     let max = 0;
 
     const run = () => {
-      const top = s.getBoundingClientRect().top;
-      const x = -Math.min(max, Math.max(0, -top));
+      const r = s.getBoundingClientRect();
+      if (r.bottom <= window.innerHeight * 0.25 || r.top >= window.innerHeight) {
+        setShowSwipeHint(false);
+      }
+      const x = -Math.min(max, Math.max(0, -r.top));
       t.style.transform = `translateX(${x}px)`;
     };
 
@@ -81,15 +83,7 @@ export default function IndustryExpertise() {
   }, []);
 
   const triggerSwipeHint = () => {
-    if (hasShownHintRef.current) return;
-    hasShownHintRef.current = true;
     setShowSwipeHint(true);
-    window.setTimeout(() => {
-      setShowSwipeHint(false);
-    }, 3200);
-    window.setTimeout(() => {
-      hasShownHintRef.current = false;
-    }, 8000);
   };
 
   return (
@@ -114,8 +108,10 @@ export default function IndustryExpertise() {
               />
             </svg>
             <span>
-              Just like this, Business is unpredictable. Scroll down to continue
-              reading.
+              Just like this, Business is unpredictable.{" "}
+              <span className="kd-swipe-accent">
+                Scroll down to continue reading.
+              </span>
             </span>
           </div>
         )}
@@ -126,8 +122,7 @@ export default function IndustryExpertise() {
             <span>playbooks.</span>
           </h2>
           <p className="kd-p">
-            We know the margins, the cycles and the politics of each one. Keep
-            scrolling →
+            We know the margins, the cycles and the politics of each one.
           </p>
         </div>
 
@@ -137,7 +132,7 @@ export default function IndustryExpertise() {
             touchStartRef.current = { x: e.clientX, y: e.clientY };
           }}
           onPointerMove={(e) => {
-            if (!touchStartRef.current || hasShownHintRef.current) return;
+            if (!touchStartRef.current || showSwipeHint) return;
             if (e.pointerType === "mouse" && e.buttons === 0) return;
             const dx = Math.abs(e.clientX - touchStartRef.current.x);
             const dy = Math.abs(e.clientY - touchStartRef.current.y);
@@ -150,7 +145,7 @@ export default function IndustryExpertise() {
             if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
           }}
           onTouchMove={(e) => {
-            if (!touchStartRef.current || hasShownHintRef.current) return;
+            if (!touchStartRef.current || showSwipeHint) return;
             const t = e.touches[0];
             if (!t) return;
             const dx = Math.abs(t.clientX - touchStartRef.current.x);
@@ -160,7 +155,7 @@ export default function IndustryExpertise() {
             }
           }}
           onTouchEnd={(e) => {
-            if (!touchStartRef.current || hasShownHintRef.current) return;
+            if (!touchStartRef.current || showSwipeHint) return;
             const t = e.changedTouches[0];
             if (!t) return;
             const dx = Math.abs(t.clientX - touchStartRef.current.x);
@@ -170,7 +165,7 @@ export default function IndustryExpertise() {
             }
           }}
           onWheel={(e) => {
-            if (hasShownHintRef.current) return;
+            if (showSwipeHint) return;
             const s = sectionRef.current;
             if (!s) return;
             const rect = s.getBoundingClientRect();
@@ -180,6 +175,7 @@ export default function IndustryExpertise() {
             }
           }}
         >
+          <p className="kd-scroll-cue">Keep scrolling ↓</p>
           <div ref={trackRef} className="kd-track">
             {DOMAINS.map((d, i) => (
               <article key={d[0]} className="kd-card">

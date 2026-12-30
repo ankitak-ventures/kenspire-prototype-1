@@ -5,42 +5,17 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const CASES = [
-  {
-    no: "01",
-    ind: "Jewellery retail",
-    title: "Family-run to process-driven",
-    desc: "₹1,200 Cr to ₹4,000 Cr, on a new operating model.",
-  },
-  {
-    no: "02",
-    ind: "Logistics & shipping",
-    title: "Five-year plan, global freight operator",
-    desc: "One roadmap across forwarding, logistics and liner agency.",
-  },
-  {
-    no: "03",
-    ind: "HR technology",
-    title: "360° growth plan",
-    desc: "Vision, growth roadmap and process standardisation.",
-  },
-  {
-    no: "04",
-    ind: "Auto components",
-    title: "Roadmap to 2030",
-    desc: "Long-term plan with CAPEX and product-market strategies.",
-  },
-  {
-    no: "05",
-    ind: "AgriTech",
-    title: "Testing an IoT-led full-stack model",
-    desc: "Market research for an aquaculture start-up.",
-  },
-  {
-    no: "06",
-    ind: "FMCG & retail",
-    title: "Placement & distribution study",
-    desc: "For a leading edible oil brand.",
-  },
+  { no: "01", title: "Process Optimization" },
+  { no: "02", title: "Good to Great - G2G Initiative" },
+  { no: "03", title: "Inventory Optimization" },
+  { no: "04", title: "Integrated Business Review" },
+  { no: "05", title: "5-Year Strategic Business Plan" },
+  { no: "06", title: "360-Degree Business Plan" },
+  { no: "07", title: "Redefining Organisation Structure" },
+  { no: "08", title: "Strategic Roadmap to 2030" },
+  { no: "09", title: "New Market Entry Strategy" },
+  { no: "10", title: "Unlocking Regional Capability – Roadmap to 2036" },
+  { no: "11", title: "Retail Product Penetration" },
 ];
 
 export default function CasesSection() {
@@ -106,14 +81,12 @@ export default function CasesSection() {
           onScroll={updateProgress}
         >
           {CASES.map((item) => (
-            <Link key={item.no} href="#contact" className="csf-card">
+            <Link key={item.no} href="/case-studies" className="csf-card">
               <div className="csf-body">
                 <div className="csf-top">
                   <span className="csf-num">{item.no}</span>
-                  <span className="csf-tag">{item.ind}</span>
                 </div>
                 <h3>{item.title}</h3>
-                <p>{item.desc}</p>
               </div>
             </Link>
           ))}

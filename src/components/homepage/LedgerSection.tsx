@@ -589,10 +589,23 @@ function MeeraCharacter({
   );
 }
 
+const RING_NODES: [number, number][] = [
+  [195, 32],
+  [254, 51],
+  [290, 101],
+  [290, 163],
+  [254, 213],
+  [195, 232],
+  [136, 213],
+  [100, 163],
+  [100, 101],
+  [136, 51],
+];
+
 function YearStoryGraphic({ yearIndex }: { yearIndex: number }) {
-  const accent = "#c8f55a";
-  const muted = "rgba(226, 240, 228, 0.24)";
-  const soft = "rgba(200, 245, 90, 0.14)";
+  const y = YEARS[yearIndex] ?? YEARS[0];
+  const connectedCount = Math.max(1, Math.round(y.dep / 10));
+  const revLabel = y.rev.toLocaleString("en-IN");
 
   return (
     <div
@@ -600,98 +613,68 @@ function YearStoryGraphic({ yearIndex }: { yearIndex: number }) {
       className="home-ledger-story-graphic home-ledger-ig-enter"
       aria-hidden="true"
     >
-      {yearIndex === 0 && (
-        <svg viewBox="0 0 260 156" fill="none">
-          <rect x="6" y="6" width="248" height="144" rx="14" fill="rgba(255,255,255,0.025)" stroke={muted} />
-          {/* Scattered pending tasks */}
-          <rect x="20" y="20" width="28" height="10" rx="4" fill="rgba(255,255,255,0.08)" />
-          <rect x="212" y="22" width="28" height="10" rx="4" fill="rgba(255,255,255,0.08)" />
-          <rect x="20" y="88" width="24" height="10" rx="4" fill="rgba(255,255,255,0.08)" />
-          <rect x="216" y="86" width="24" height="10" rx="4" fill="rgba(255,255,255,0.08)" />
-          {/* Converging bottleneck streams */}
-          <path d="M48 25L102 58M44 93L102 68M212 27L158 58M216 91L158 68" stroke={muted} strokeWidth="1.5" strokeDasharray="4 4" className="home-ledger-ig-flow" />
-          <circle cx="130" cy="64" r="24" fill={soft} stroke={accent} strokeWidth="1.5" className="home-ledger-ig-pulse" />
-          <circle cx="130" cy="64" r="18" fill="#0b1f14" stroke={accent} strokeWidth="1.5" />
-          <text x="130" y="68" textAnchor="middle" fill={accent} fontSize="11" fontWeight="700">MD</text>
-          {/* Nearly flat stagnant revenue line */}
-          <path d="M28 122 L76 121 L126 123 L178 120 L232 121" stroke="rgba(226,240,228,0.4)" strokeWidth="2" strokeLinecap="round" />
-          <text x="130" y="140" textAnchor="middle" fill="rgba(226,240,228,0.68)" fontSize="9.5">Flat growth · 47 approvals on her desk</text>
-        </svg>
-      )}
-      {yearIndex === 1 && (
-        <svg viewBox="0 0 260 156" fill="none">
-          <rect x="6" y="6" width="248" height="144" rx="14" fill="rgba(255,255,255,0.025)" stroke={muted} />
-          {/* 5-year roadmap path */}
-          <path d="M28 104 C68 104, 82 74, 124 72 C164 70, 180 40, 232 38" stroke={muted} strokeWidth="2" strokeDasharray="5 4" />
-          <path d="M28 104 C56 104, 70 86, 86 78" stroke={accent} strokeWidth="2.8" strokeLinecap="round" className="home-ledger-ig-draw" />
-          <circle cx="28" cy="104" r="4.5" fill={muted} />
-          <circle cx="86" cy="78" r="11" fill={soft} className="home-ledger-ig-pulse" />
-          <circle cx="86" cy="78" r="6" fill={accent} />
-          <circle cx="134" cy="71" r="4.5" fill={muted} />
-          <circle cx="182" cy="50" r="4.5" fill={muted} />
-          <circle cx="232" cy="38" r="4.5" fill={muted} />
-          <text x="86" y="124" textAnchor="middle" fill={accent} fontSize="10" fontWeight="600">Y1 Gap Analysis</text>
-          <text x="206" y="25" textAnchor="middle" fill="rgba(226,240,228,0.6)" fontSize="9.5">5-Year Roadmap</text>
-        </svg>
-      )}
-      {yearIndex === 2 && (
-        <svg viewBox="0 0 260 156" fill="none">
-          <rect x="6" y="6" width="248" height="144" rx="14" fill="rgba(255,255,255,0.025)" stroke={muted} />
-          {/* Org structure + SOPs + Dashboards */}
-          <rect x="96" y="18" width="68" height="22" rx="6" fill={soft} stroke={accent} strokeWidth="1.5" />
-          <text x="130" y="33" textAnchor="middle" fill={accent} fontSize="9.5" fontWeight="700">OPERATING SYS</text>
-          <path d="M130 40V56M58 56H202M58 56V68M130 56V68M202 56V68" stroke={accent} strokeWidth="1.5" strokeOpacity="0.6" />
-          <rect x="32" y="68" width="52" height="24" rx="6" fill="rgba(255,255,255,0.05)" stroke={muted} />
-          <text x="58" y="83" textAnchor="middle" fill="#e2f0e4" fontSize="8.5">SOPs</text>
-          <rect x="104" y="68" width="52" height="24" rx="6" fill="rgba(255,255,255,0.05)" stroke={muted} />
-          <text x="130" y="83" textAnchor="middle" fill="#e2f0e4" fontSize="8.5">Structure</text>
-          <rect x="176" y="68" width="52" height="24" rx="6" fill="rgba(255,255,255,0.05)" stroke={muted} />
-          <text x="202" y="83" textAnchor="middle" fill="#e2f0e4" fontSize="8.5">KPIs</text>
-          <rect x="44" y="110" width="172" height="6" rx="3" fill={soft} />
-          <rect x="44" y="110" width="112" height="6" rx="3" fill={accent} />
-          <text x="130" y="136" textAnchor="middle" fill="rgba(226,240,228,0.7)" fontSize="9.5">Dashboards &amp; SOPs live · 50% MD</text>
-        </svg>
-      )}
-      {yearIndex === 3 && (
-        <svg viewBox="0 0 260 156" fill="none">
-          <rect x="6" y="6" width="248" height="144" rx="14" fill="rgba(255,255,255,0.025)" stroke={muted} />
-          {/* Steady cash flow + manager delegation */}
-          <path d="M28 106 L80 92 L130 74 L180 54 L230 34" stroke={accent} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" className="home-ledger-ig-draw" />
-          <path d="M28 106 L80 92 L130 74 L180 54 L230 34 V116 H28 Z" fill={soft} />
-          <circle cx="180" cy="54" r="5" fill={accent} />
-          <circle cx="230" cy="34" r="10" fill={soft} className="home-ledger-ig-pulse" />
-          <circle cx="230" cy="34" r="5.5" fill={accent} />
-          <text x="130" y="136" textAnchor="middle" fill="rgba(226,240,228,0.75)" fontSize="9.5">Managers lead · EBITDA 10.1% · 96d WC</text>
-        </svg>
-      )}
-      {yearIndex === 4 && (
-        <svg viewBox="0 0 260 156" fill="none">
-          <rect x="6" y="6" width="248" height="144" rx="14" fill="rgba(255,255,255,0.025)" stroke={muted} />
-          {/* Scalable hub & multi-branch network */}
-          <path d="M130 70L58 40M130 70L202 40M130 70L58 100M130 70L202 100" stroke={accent} strokeWidth="1.6" strokeDasharray="4 3" className="home-ledger-ig-flow" />
-          <circle cx="130" cy="70" r="22" fill={soft} className="home-ledger-ig-pulse" />
-          <circle cx="130" cy="70" r="16" fill="#0b1f14" stroke={accent} strokeWidth="1.75" />
-          <text x="130" y="74" textAnchor="middle" fill={accent} fontSize="10" fontWeight="700">SYS</text>
-          <circle cx="58" cy="40" r="9" fill="rgba(255,255,255,0.06)" stroke={accent} strokeWidth="1.4" />
-          <circle cx="202" cy="40" r="9" fill="rgba(255,255,255,0.06)" stroke={accent} strokeWidth="1.4" />
-          <circle cx="58" cy="100" r="9" fill="rgba(255,255,255,0.06)" stroke={accent} strokeWidth="1.4" />
-          <circle cx="202" cy="100" r="9" fill="rgba(255,255,255,0.06)" stroke={accent} strokeWidth="1.4" />
-          <text x="130" y="136" textAnchor="middle" fill="rgba(226,240,228,0.75)" fontSize="9.5">System-driven expansion · 22% MD</text>
-        </svg>
-      )}
-      {yearIndex === 5 && (
-        <svg viewBox="0 0 260 156" fill="none">
-          <rect x="6" y="6" width="248" height="144" rx="14" fill="rgba(255,255,255,0.025)" stroke={muted} />
-          {/* Complete ecosystem & upward trajectory */}
-          <rect x="40" y="90" width="22" height="26" rx="4" fill={muted} />
-          <rect x="72" y="78" width="22" height="38" rx="4" fill={muted} />
-          <rect x="104" y="64" width="22" height="52" rx="4" fill={muted} />
-          <rect x="136" y="48" width="22" height="68" rx="4" fill={soft} stroke={accent} strokeWidth="1" />
-          <rect x="168" y="30" width="26" height="86" rx="5" fill={accent} />
-          <path d="M204 46L224 26M224 26H211M224 26V39" stroke={accent} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          <text x="130" y="136" textAnchor="middle" fill={accent} fontSize="10" fontWeight="600">₹8,500 Cr · 10% MD dependency</text>
-        </svg>
-      )}
+      <svg
+        viewBox="0 0 390 300"
+        role="img"
+        aria-label={`₹${revLabel} Cr, ${y.dep}% MD dependency`}
+        style={{
+          border: "1px solid #3E5A4A",
+          borderRadius: "22px",
+          boxSizing: "border-box",
+        }}
+      >
+        <circle
+          cx="195"
+          cy="132"
+          r="100"
+          fill="none"
+          stroke="#4B6656"
+          strokeDasharray="4 5"
+        />
+        {RING_NODES.slice(0, connectedCount).map(([nx, ny], idx) => (
+          <line
+            key={`line-${idx}`}
+            x1="195"
+            y1="132"
+            x2={nx}
+            y2={ny}
+            stroke="#C8F55A"
+            strokeWidth="2"
+          />
+        ))}
+        <g fill="#C8F55A" stroke="#C8F55A" strokeWidth="2">
+          {RING_NODES.map(([nx, ny], idx) => (
+            <circle
+              key={`node-${idx}`}
+              cx={nx}
+              cy={ny}
+              r="12"
+              fill={idx < connectedCount ? "#10241A" : "#C8F55A"}
+            />
+          ))}
+          <circle cx="195" cy="132" r="42" />
+        </g>
+        <text
+          x="195"
+          y="137"
+          fontSize="17"
+          fontWeight="700"
+          fill="#10241A"
+          textAnchor="middle"
+        >
+          Meera
+        </text>
+        <text
+          x="195"
+          y="278"
+          fontSize="17"
+          fontWeight="700"
+          fill="#C8F55A"
+          textAnchor="middle"
+        >
+          ₹{revLabel} Cr · {y.dep}% MD dependency
+        </text>
+      </svg>
     </div>
   );
 }
@@ -866,7 +849,7 @@ export default function LedgerSection() {
             <div className="home-ledger-body">
               <div className="home-ledger-bars">
                 {YEARS.map((y, i) => {
-                  const pct = Math.round((y.rev / 8500) * 100);
+                  const pct = Math.min(100, Math.round((y.rev / 8500) * 100) + 7);
                   const active = i === yr;
                   return (
                     <button

@@ -29,7 +29,7 @@ export default function Home() {
       <TeamSection />
       <EntrepreneurialInitiatives />
       <EngagementScrollSection />
-
+      <CareersSection />
       <ClientLogoMarquee />
     </>
   );

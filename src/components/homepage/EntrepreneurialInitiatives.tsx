@@ -1,4 +1,7 @@
+"use client";
+
 import "./EntrepreneurialInitiatives.css";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 const PHASES = [
@@ -33,8 +36,31 @@ const PHASES = [
 ];
 
 export default function EntrepreneurialInitiatives() {
+  const secRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = secRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <section id="initiatives" className="ei-section">
+    <section
+      ref={secRef}
+      id="initiatives"
+      className={`ei-section ${inView ? "is-inview" : ""}`}
+    >
       <div className="ei-top">
         <div className="ei-top-left">
           <small>Entrepreneurial initiatives</small>

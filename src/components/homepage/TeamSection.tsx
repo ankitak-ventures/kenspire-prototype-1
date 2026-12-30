@@ -1,96 +1,140 @@
 import "./TeamSection.css";
 
-const DIRECTORS = [
+const LEADERSHIP = [
   {
-    no: "01",
-    ini: "SK",
-    name: "S. Krishnan",
+    name: "Krishnan Sankaran",
+    role: "Director",
     bio: "Business strategy and market development: positioning, go-to-market plans and complex market dynamics.",
+    tag: "B.Com · FCA · ACMA · DISA",
+    img: "/images/team/krishnan-sankaran.jpg",
+    linkedin: "https://www.linkedin.com/in/krishnan-sankaran-14500431/",
   },
   {
-    no: "02",
-    ini: "SS",
-    name: "Dr. S. Subhashini",
+    name: "Dr. Subhashini Krishnan",
+    role: "Director",
     bio: "Organisational transformation and change management, with structured frameworks and hands-on implementation.",
+    tag: "M.Com · FCMA · M.Phil · FIII · PhD",
+    img: "/images/team/subhashini-krishnan.png",
+    linkedin: "https://www.linkedin.com/in/dr-cma-subhashini-krishnan-16182431/",
   },
   {
-    no: "03",
-    ini: "SN",
     name: "Santharam Nayak",
+    role: "Director",
     bio: "Operational excellence and process optimisation. 50+ transformation programmes across manufacturing, retail and services.",
+    tag: "B.Com · FCA",
+    img: "/images/team/santharam-nayak.png",
+    linkedin: "https://www.linkedin.com/in/santharam-nayak-2303a4423/",
   },
 ];
 
-const CREW = [
-  { ini: "Ka", name: "Kasturi", role: "Principal Consultant", pill: "CS · CMA" },
-  { ini: "IP", name: "Indrra Priyadarsini", role: "Delivery Head", pill: "CA" },
-  { ini: "DP", name: "Dhiraj Prasanna", role: "Consultant", pill: "ACCA" },
+const MEMBERS = [
   {
-    ini: "KR",
-    name: "Krishna Rajkumar",
-    role: "Manager, Process Consulting",
-    pill: "Process",
+    name: "Kasturi T",
+    role: "Principal Consultant",
+    tag: "CS · CMA",
+    img: "/images/team/kasturi-t.png",
+    linkedin: "https://www.linkedin.com/in/kasturi-t-36289233/",
   },
   {
-    ini: "PR",
+    name: "Subikshaa V.L",
+    role: "Deputy Manager, Strategy Consulting",
+    tag: "MBA",
+    img: "/images/team/subikshaa-vl.png",
+    linkedin: "https://www.linkedin.com/in/subikshaa-v-l-a25500248/",
+  },
+  {
+    name: "Indrra Priyadarsini",
+    role: "Delivery Head",
+    tag: "CA",
+    img: "/images/team/indrra-priyadarsini.png",
+    linkedin: "https://www.linkedin.com/in/indrra-priyadarsini-235477286/",
+  },
+  {
+    name: "Dhiraj Prasanna",
+    role: "Consultant",
+    tag: "ACCA",
+    img: "/images/team/dhiraj-prasanna.png",
+    linkedin: "https://www.linkedin.com/in/dhirajprasanna/",
+  },
+  {
     name: "Pradeep Raj",
-    role: "Deputy Manager, Mgmt Consulting",
-    pill: "CMA",
+    role: "Deputy Manager, Management Consulting",
+    tag: "CMA",
+    img: "/images/team/pradeep-raj.png",
+    linkedin: "https://www.linkedin.com/in/pradeep-raj-0844441b2/",
   },
   {
-    ini: "Su",
-    name: "Subikshaa",
-    role: "Deputy Manager, Strategy",
-    pill: "MBA",
-  },
-  {
-    ini: "BP",
     name: "Brejesh Paul",
-    role: "Asst. Manager, Strategy",
-    pill: "MBA",
+    role: "Assistant Manager, Strategy Consulting",
+    tag: "MBA",
+    img: "/images/team/brejesh-paul.jpg",
+    linkedin: "https://www.linkedin.com/in/brejeshpaul/",
+  },
+  {
+    name: "Krishna Raja Kumar",
+    role: "Manager, Process Consulting",
+    tag: "Process",
+    img: "/images/team/krishna-raja-kumar.png",
+    linkedin: "https://www.linkedin.com/in/krishna-raja-kumar-681268221/",
   },
 ];
 
 export default function TeamSection() {
   return (
-    <section id="team" className="tm-section">
-      <div className="tm-sec">
-        <div className="tm-hd">
-          <p className="tm-eb">Meet the team</p>
-          <h2>The people in the room.</h2>
-          <p className="tm-in">
-            CAs, CMAs, CSs and MBAs who lead every Kenspire engagement, hands-on
-            from day one.
-          </p>
-        </div>
+    <section className="ks-team" id="team">
+      <div className="ks-wrap">
+        <p className="ks-eyebrow">Meet the team</p>
+        <h2>The people in the room.</h2>
+        <p className="ks-intro">
+          CAs, CMAs, CSs and MBAs who lead every Kenspire engagement, hands-on
+          from day one.
+        </p>
 
-        <div className="tm-dg">
-          {DIRECTORS.map((d) => (
-            <article key={d.no} className="tm-dc">
-              <div className="tm-lb">
-                <span>Director</span>
-                <span>{d.no}</span>
+        <h3>Leadership</h3>
+        <div className="ks-grid ks-lead">
+          {LEADERSHIP.map((d) => (
+            <article key={d.name} className="ks-card">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={d.img} alt={d.name} loading="lazy" />
+              <div className="ks-body">
+                <h4>{d.name}</h4>
+                <p>{d.role}</p>
+                <p>{d.bio}</p>
+                <span className="ks-tag">{d.tag}</span>
+                <a
+                  href={d.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${d.name} on LinkedIn`}
+                >
+                  LinkedIn ↗
+                </a>
               </div>
-              <div className="tm-big">{d.ini}</div>
-              <h3>{d.name}</h3>
-              <p className="tm-b">{d.bio}</p>
             </article>
           ))}
         </div>
 
-        <div className="tm-mq">
-          <div className="tm-row">
-            {[...CREW, ...CREW].map((c, idx) => (
-              <div key={`${c.name}-${idx}`} className="tm-chip">
-                <span className="tm-av">{c.ini}</span>
-                <div>
-                  <b>{c.name}</b>
-                  <span className="tm-sub">{c.role}</span>
-                </div>
-                <span className="tm-pill">{c.pill}</span>
+        <h3>Our team</h3>
+        <div className="ks-grid ks-members">
+          {MEMBERS.map((m) => (
+            <article key={m.name} className="ks-card">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={m.img} alt={m.name} loading="lazy" />
+              <div className="ks-body">
+                <h4>{m.name}</h4>
+                <p>{m.role}</p>
+                <span className="ks-tag">{m.tag}</span>
+                <a
+                  href={m.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${m.name} on LinkedIn`}
+                >
+                  LinkedIn ↗
+                </a>
               </div>
-            ))}
-          </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -279,7 +279,7 @@ const SERVICES: ServiceItem[] = [
       "From family business to process-driven company",
       "A family-managed, second-generation jewellery retailer with a very large business and multiple branches across the state, needing to become a process-oriented company.",
       "₹600 Cr → ₹8500 Cr",
-      "From 2015 to March 2024",
+      "From 2015 to March 2026",
       [
         "A clear day-to-day process for enabling and monitoring sales",
         "Higher growth on the same infrastructure",
@@ -562,11 +562,7 @@ export default function ServicesSection() {
                   >
                     <span className="kx-acc-left">
                       <span className="kx-acc-key">A.</span>
-                      <span className="kx-acc-title">
-                        {service.g === 1
-                          ? "How an engagement runs"
-                          : "Our Approach"}
-                      </span>
+                      <span className="kx-acc-title">Our Approach</span>
                     </span>
                     <span
                       aria-hidden="true"
@@ -605,11 +601,7 @@ export default function ServicesSection() {
                     <span className="kx-acc-left">
                       <span className="kx-acc-key">B.</span>
                       <span className="kx-acc-title">
-                        {service.g === 1
-                          ? "The building blocks"
-                          : service.no === "02"
-                            ? "The Instruments We Put in Place"
-                            : "What You Walk Away With"}
+                        What You Walk Away With
                       </span>
                     </span>
                     <span
@@ -655,11 +647,7 @@ export default function ServicesSection() {
                   >
                     <span className="kx-acc-left">
                       <span className="kx-acc-key">C.</span>
-                      <span className="kx-acc-title">
-                        {service.g === 1
-                          ? "Evidence on file"
-                          : "Evidence on File"}
-                      </span>
+                      <span className="kx-acc-title">Evidence on File</span>
                     </span>
                     <span
                       aria-hidden="true"

@@ -370,8 +370,8 @@
 
 .tb-scroll-hint {
   position: absolute;
-  right: 16px;
-  top: 50%;
+  right: max(24px, 6vw);
+  top: 58%;
   transform: translateY(-50%);
   display: inline-flex;
   flex-direction: column;
@@ -382,6 +382,13 @@
   color: #c8f55a;
   pointer-events: none;
   z-index: 5;
+  opacity: 1;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tb-scroll-hint.is-hidden {
+  opacity: 0;
+  transform: translate(24px, -50%);
 }
 
 .tb-scroll-text {
@@ -416,4 +423,42 @@
     margin-top: 12px;
     justify-content: center;
   }
+
+  .tb-scroll-hint.is-hidden {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.tb-quote-who-stacked {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7cqi;
+}
+
+.tb-quote-photo {
+  width: 11cqi;
+  height: 11cqi;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #c8f55a;
+  flex-shrink: 0;
+}
+
+.tb-quote-readmore {
+  margin-top: 0.4cqi;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4cqi;
+  font-size: 1.35cqi;
+  font-weight: 700;
+  color: #141d14;
+  text-decoration: underline;
+  text-underline-offset: 0.3cqi;
+  text-decoration-color: #c8f55a;
+  transition: opacity 0.2s ease;
+}
+
+.tb-quote-readmore:hover {
+  opacity: 0.75;
 }
