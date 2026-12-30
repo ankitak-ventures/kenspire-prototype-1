@@ -17,8 +17,8 @@ export default function EngagementScrollSection() {
           Grow <em>faster</em> than your peers.
         </h2>
         <p className="eo-in">
-          A platform for young professionals to find their passion, purpose and
-          talent, with real client work from day one.
+          What we stand on The Kenspire Way
+
         </p>
       </div>
 

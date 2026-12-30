@@ -141,7 +141,7 @@ function renderPageContent(p: BookPage, index: number) {
             <img src={p.img} alt={p.who} className="tb-quote-photo" />
             <span className="tb-quote-name">{p.who}</span>
             <span className="tb-quote-role">{p.role}</span>
-            <Link href="#contact" className="tb-quote-readmore">
+            <Link href="#" className="tb-quote-readmore">
               Read more →
             </Link>
           </div>

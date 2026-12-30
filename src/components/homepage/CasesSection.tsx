@@ -81,7 +81,7 @@ export default function CasesSection() {
           onScroll={updateProgress}
         >
           {CASES.map((item) => (
-            <Link key={item.no} href="/case-studies" className="csf-card">
+            <Link key={item.no} href="#" className="csf-card">
               <div className="csf-body">
                 <div className="csf-top">
                   <span className="csf-num">{item.no}</span>
