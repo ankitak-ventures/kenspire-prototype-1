@@ -11,6 +11,7 @@ import TestimonialsSection from "@/components/homepage/TestimonialsSection";
 import TeamSection from "@/components/homepage/TeamSection";
 import EntrepreneurialInitiatives from "@/components/homepage/EntrepreneurialInitiatives";
 import EngagementScrollSection from "@/components/homepage/EngagementScrollSection";
+import CareersSection from "@/components/homepage/CareersSection";
 import ClientLogoMarquee from "@/components/homepage/ClientLogoMarquee";
 
 export default function Home2Page() {
@@ -27,6 +28,7 @@ export default function Home2Page() {
       <TeamSection />
       <EntrepreneurialInitiatives />
       <EngagementScrollSection />
+      <CareersSection />
       <ClientLogoMarquee />
     </div>
   );

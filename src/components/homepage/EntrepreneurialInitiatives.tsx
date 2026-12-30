@@ -38,22 +38,28 @@ const PHASES = [
 export default function EntrepreneurialInitiatives() {
   const secRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
+  const [cycle, setCycle] = useState(0);
 
   useEffect(() => {
     const el = secRef.current;
     if (!el) return;
     const obs = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          obs.disconnect();
-        }
+        setInView(entry.isIntersecting);
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!inView) return;
+    const id = window.setInterval(() => {
+      setCycle((c) => c + 1);
+    }, 5400);
+    return () => window.clearInterval(id);
+  }, [inView]);
 
   return (
     <section
@@ -75,7 +81,7 @@ export default function EntrepreneurialInitiatives() {
             opportunities of growth.
           </p>
           <a
-            className="ei-btn"
+            className="ei-btn kenspire-cta-btn"
             href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20would%20like%20to%20talk%20to%20your%20expert."
             target="_blank"
             rel="noopener noreferrer"
@@ -98,7 +104,7 @@ export default function EntrepreneurialInitiatives() {
         </div>
       </div>
 
-      <div className="ei-gr">
+      <div key={cycle} className="ei-gr">
         <span className="ei-ax">↑ Stage of growth</span>
         <div className="ei-ln">
           <svg

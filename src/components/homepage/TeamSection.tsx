@@ -36,13 +36,6 @@ const MEMBERS = [
     linkedin: "https://www.linkedin.com/in/kasturi-t-36289233/",
   },
   {
-    name: "Subikshaa V.L",
-    role: "Deputy Manager, Strategy Consulting",
-    tag: "MBA",
-    img: "/images/team/subikshaa-vl.png",
-    linkedin: "https://www.linkedin.com/in/subikshaa-v-l-a25500248/",
-  },
-  {
     name: "Indrra Priyadarsini",
     role: "Delivery Head",
     tag: "CA",
@@ -57,6 +50,20 @@ const MEMBERS = [
     linkedin: "https://www.linkedin.com/in/dhirajprasanna/",
   },
   {
+    name: "Krishna Raja Kumar",
+    role: "Manager, Process Consulting",
+    tag: "Process",
+    img: "/images/team/krishna-raja-kumar.png",
+    linkedin: "https://www.linkedin.com/in/krishna-raja-kumar-681268221/",
+  },
+  {
+    name: "Subikshaa V.L",
+    role: "Deputy Manager, Strategy Consulting",
+    tag: "MBA",
+    img: "/images/team/subikshaa-vl.png",
+    linkedin: "https://www.linkedin.com/in/subikshaa-v-l-a25500248/",
+  },
+  {
     name: "Pradeep Raj",
     role: "Deputy Manager, Management Consulting",
     tag: "CMA",
@@ -69,13 +76,6 @@ const MEMBERS = [
     tag: "MBA",
     img: "/images/team/brejesh-paul.jpg",
     linkedin: "https://www.linkedin.com/in/brejeshpaul/",
-  },
-  {
-    name: "Krishna Raja Kumar",
-    role: "Manager, Process Consulting",
-    tag: "Process",
-    img: "/images/team/krishna-raja-kumar.png",
-    linkedin: "https://www.linkedin.com/in/krishna-raja-kumar-681268221/",
   },
 ];
 
@@ -114,7 +114,7 @@ export default function TeamSection() {
           ))}
         </div>
 
-        <h3>Our team</h3>
+        <h3>Core Team</h3>
         <div className="ks-grid ks-members">
           {MEMBERS.map((m) => (
             <article key={m.name} className="ks-card">

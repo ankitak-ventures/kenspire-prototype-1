@@ -372,3 +372,7 @@
     transform: translateY(0);
   }
 }
+
+.ei-btn {
+  border-radius: 12px !important;
+}

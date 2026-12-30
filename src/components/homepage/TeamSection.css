@@ -143,3 +143,23 @@
     width: calc((100% - 12px) / 2);
   }
 }
+
+.ks-lead .ks-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.ks-lead .ks-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ks-lead .ks-tag {
+  width: max-content;
+}
+
+.ks-lead a {
+  margin-top: auto;
+  padding-top: 14px;
+}
